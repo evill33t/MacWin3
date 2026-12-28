@@ -8,6 +8,16 @@ It doesn't start Windows. Only the program's own x86 code is interpreted; the Wi
 
 **You need your own Windows programs.** MacWin3 includes neither Windows nor any program for it.
 
+![A dialog of a 16-bit Windows program with Mac buttons, lists and fields, in light and in dark mode](docs/images/controls.png)
+
+<p align="center">
+  <img src="docs/images/studio.png" width="41%" alt="Studio, a drawing program with its own tool bar">
+  <img src="docs/images/plasma.png" width="26%" alt="Plasma, an animated colour demo with moving figures">
+  <img src="docs/images/banner.png" width="29%" alt="Banner, a page with a star, line patterns and rotated text">
+</p>
+
+The pictures show 16-bit Windows programs written to test MacWin3; their source is in [tests/win16](tests/win16).
+
 ## What works
 
 - Mac shortcuts: Ctrl+S is shown and used as Cmd+S, and Cmd+arrow keys move as in Mac programs
