@@ -1,0 +1,34 @@
+# app: WRITE
+# A bigger program: rulers, status field, wheel, live resizing, minimise and restore
+expect-title "Write - (Untitled)"
+type "Fine day for a letter."
+menu "Document/Ruler On"
+shot ruler
+click 200 200 double
+menu "Edit/Copy"
+live 900 600 30 grow
+shot wide
+live 420 300 30 shrink
+shot narrow
+wheel -3 100 100
+wheel -40 100 100 points
+minimize
+restore
+expect-key Write
+menu "Find/Find..."
+expect-title Find
+shot find
+windows
+key esc
+menu "Character/Fonts..."
+idle
+windows
+shot fonts
+key esc
+menu "Document/Page Layout..."
+idle
+shot layout
+key esc
+answer No
+key cmd+q
+expect-exit 5000

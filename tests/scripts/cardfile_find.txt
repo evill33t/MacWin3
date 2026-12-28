@@ -1,0 +1,50 @@
+# app: CARDFILE
+# Cards are added, found, saved, merged and printed. The Find dialog is created hidden and still has to show up.
+idle 300 8000
+window @active
+type first card body
+key f6
+type Alpha
+key enter
+key f7
+type Bob Jones
+key enter
+type 030-998877 Bob
+idle
+menu "Search/Find..."
+expect-window "Find"
+type body
+key enter
+wait 300
+key esc
+expect-no-window "Find"
+window "Cardfile"
+key ctrl+c
+idle
+clipboard
+menu "File/Save As..."
+expect-window "Save As"
+type c:\two.crd
+key enter
+expect-window "Cardfile - TWO.CRD"
+menu "File/New"
+expect-window "(Untitled)"
+key f6
+type Carl
+key enter
+answer {C}/TWO.CRD
+menu "File/Merge..."
+idle 300
+menu "File/Save As..."
+expect-window "Save As"
+type c:\three.crd
+key enter
+expect-window "Cardfile - THREE.CRD"
+answer ok
+menu "File/Print All"
+expect-log "PRINT Cardfile - THREE.CRD|1|"
+kill
+# expect-file: {C}/THREE.CRD Alpha
+# expect-file: {C}/THREE.CRD Bob Jones
+# expect-file: {C}/THREE.CRD Carl
+# expect-output: CLIPBOARD text|body

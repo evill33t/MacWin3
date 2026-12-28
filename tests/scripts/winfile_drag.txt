@@ -1,0 +1,37 @@
+# app: WINFILE
+# copy: CALC/CALC.EXE {C}/TESTDIR
+# file: {C}/TESTDIR/ONE.TXT
+# | first
+# file: {C}/TESTDIR/TWO.TXT
+# | second
+# file: {C}/TESTDIR/THREE.BAK
+# | third
+# file: {C}/TESTDIR/A long file name.txt
+# | long
+# file: {C}/TESTDIR/ALPHA/INSIDE.TXT
+# | inside
+# Drags a file into a directory of another window, which moves it, and one to the icon of drive D, which copies it.
+# With Confirm on Mouse Action the File Manager asks before each; it has to name the right operation and target.
+idle
+window "File Manager"
+click 22 44
+idle 800 5000
+click 60 85
+idle 800 5000
+menu "Window/New Window"
+idle 800
+menu "Window/Tile"
+idle 800
+screenshot before.png window
+drag 520 133 520 446
+idle 800 5000
+window "File Manager"
+drag 520 133 66 44
+idle 800 5000
+screenshot after.png window
+kill
+# expect-output: want to move the selected files or directories to C:\TESTDIR\ALPHA?
+# expect-output: want to copy the selected files or directories to D:\?
+# expect-file: {C}/TESTDIR/ALPHA/ONE.TXT first
+# expect-file: {C}/TESTDIR/THREE.BAK third
+# expect-file: {APP}/THREE.BAK third

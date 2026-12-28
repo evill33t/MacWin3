@@ -1,0 +1,21 @@
+# app: NOTEPAD
+# Copies made by another program are pasted, however quickly they follow one another.
+expect-title Notepad
+set-clipboard "one "
+key cmd+v
+wait 60
+set-clipboard "two "
+key cmd+v
+wait 60
+set-clipboard "three "
+key cmd+v
+wait 60
+set-clipboard "four"
+key cmd+v
+idle
+key cmd+a
+key cmd+c
+expect-clipboard "one two three four"
+answer No
+quit
+expect-exit 4000

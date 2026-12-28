@@ -1,0 +1,103 @@
+# app: CONFORM input
+# What a window hears when a person clicks, types, scrolls and chooses. F12 ends a line of INPUT.TXT.
+#
+# expect-file: {APP}/INPUT.TXT LBUTTONDOWN(1,60,120) LBUTTONUP(0,60,120)
+# expect-file: {APP}/INPUT.TXT LBUTTONUP(0,260,120) MOUSEACTIVATE(1,LBUTTONDBLCLK) SETCURSOR(1,me,LBUTTONDBLCLK) LBUTTONDBLCLK(1,260,120) SETCURSOR(1,me,LBUTTONUP) LBUTTONUP(0,260,120)
+# expect-file: {APP}/INPUT.TXT LBUTTONDOWN(5,60,140) LBUTTONUP(4,60,140) KEYUP(10,1pu)
+# expect-file: {APP}/INPUT.TXT LBUTTONDOWN(9,70,140) LBUTTONUP(8,70,140) KEYUP(11,1pu)
+# expect-file: {APP}/INPUT.TXT LBUTTONDOWN(1,100,100) MOUSEMOVE(1) LBUTTONUP(0,160,150)
+# expect-file: {APP}/INPUT.TXT KEYDOWN(41,1) CHAR(61) KEYUP(41,1pu) KEYDOWN(10,1) KEYDOWN(41,1) CHAR(41) KEYUP(41,1pu) KEYUP(10,1pu)
+# expect-file: {APP}/INPUT.TXT KEYDOWN(11,1) KEYDOWN(41,1) CHAR(01) KEYUP(41,1pu) KEYUP(11,1pu)
+# expect-file: {APP}/INPUT.TXT KEYDOWN(25,1e) KEYUP(25,1epu) KEYDOWN(25,1e) KEYUP(25,1epu)
+# expect-file: {APP}/INPUT.TXT KEYDOWN(0D,1) CHAR(0D) KEYUP(0D,1pu)
+# expect-file: {APP}/INPUT.TXT INITMENU MENUSELECT(popup,8080) INITMENUPOPUP(0,0) MENUSELECT(item,8080) MENUSELECT(end,0) COMMAND(41,0)
+# expect-file: {APP}/INPUT.TXT RBUTTONUP(0,200,200) INITMENU INITMENUPOPUP(0,0) MENUSELECT(item,8080) MENUSELECT(end,0) track=1 COMMAND(52,0)
+# expect-file: {APP}/INPUT.TXT COMMAND(7,256,c) COMMAND(7,1024,c) COMMAND(7,768,c) COMMAND(7,1024,c) COMMAND(7,768,c) COMMAND(7,1024,c) COMMAND(7,768,c) INITMENU
+# expect-file: {APP}/INPUT.TXT COMMAND(40,0) COMMAND(7,512,c) SETFOCUS
+# expect-file: {APP}/INPUT.TXT SYSCOMMAND(F120) GETMINMAXINFO ACTIVATE(1) SETFOCUS SIZE(0)
+# expect-file: {APP}/INPUT.TXT SIZE(2) SYSCOMMAND(F120)
+# expect-file: {APP}/INPUT.TXT COMMAND(305,1) KEYUP(74,1pu)
+# expect-file: {APP}/INPUT.TXT KEYDOWN(10,1) KEYDOWN(74,1) KEYUP(74,1pu) KEYUP(10,1pu)
+# expect-file: {APP}/INPUT.TXT SYSKEYDOWN(12,1a) SYSKEYDOWN(45,1a) SYSCHAR(65) SYSCOMMAND(F100) INITMENU MENUSELECT(popup,80) INITMENUPOPUP(1,0) MENUSELECT(item,8080) MENUSELECT(end,0) COMMAND(45,0)
+# expect-file: {APP}/INPUT.TXT SYSKEYDOWN(20,1a) SYSCHAR(20) SYSCOMMAND(F100) INITMENU INITMENUPOPUP(0,1) MENUSELECT(end,0)
+# expect-file: {APP}/INPUT.TXT CHAR(80) CHAR(E4)
+# expect-file: {APP}/INPUT.TXT VSCROLL(1,0) VSCROLL(8,0) SETCURSOR
+# expect-file: {APP}/INPUT.TXT VSCROLL(0,0) VSCROLL(8,0) SETCURSOR
+# expect-file: {APP}/INPUT.TXT VSCROLL(3,0) VSCROLL(8,0)
+# expect-file: {APP}/INPUT.TXT SYSCOMMAND(F070) VSCROLL(5,
+# expect-file: {APP}/INPUT.TXT SYSCOMMAND(F060) CLOSE ACTIVATE(0) KILLFOCUS DESTROY NCDESTROY
+idle
+window Input
+click 60 120
+key f12
+click 260 120 double
+key f12
+click 60 140 shift
+click 70 140 ctrl
+key f12
+drag 100 100 160 150
+key f12
+key a
+type A
+key f12
+key ctrl+a
+key f12
+key left 2
+key f12
+key enter
+key f12
+menu "File/One"
+idle
+key f12
+click 200 200 right
+popup "Second"
+idle
+key f12
+# scroll bar: arrows, the area below the thumb, the thumb
+click 412 280
+idle
+click 412 8
+idle
+click 412 200
+idle
+key f12
+drag 412 60 412 130
+idle
+key f12
+# the edit control gets the focus, tells about its changes and gives the focus back
+click 160 20
+key f12
+menu "File/Focus"
+idle
+type xyz
+menu "File/Focus"
+idle
+key f12
+resize 500 400
+idle
+key f12
+minimize
+idle
+restore
+idle
+key f12
+zoom
+idle
+zoom
+idle
+key f12
+key f5
+key f12
+key shift+f5
+key f12
+key alt+e
+popup "Undo"
+idle
+key f12
+key alt+space
+popup @cancel
+key f12
+type "€ä"
+key f12
+close
+expect-exit

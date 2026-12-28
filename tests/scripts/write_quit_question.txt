@@ -1,0 +1,10 @@
+# app: WRITE {OUT}/LETTER.TXT
+# file: {OUT}/LETTER.TXT
+# | Dear reader
+#
+# Quit while Write still asks during its start whether to convert a text: the question goes away, and the main
+# window that opens only then is closed as well.
+expect-window "Write"
+wait 200
+quit
+# reject-output: did not quit in time

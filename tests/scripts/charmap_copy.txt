@@ -1,0 +1,19 @@
+# app: CHARMAP
+# expect-output: CLIPBOARD text|WWX
+# Characters chosen from the grid by typing, with Enter and with an arrow key go to the clipboard.
+idle 300 6000
+window "Character Map"
+click 45 128
+idle
+type W
+idle
+key enter
+idle
+key right
+key enter
+idle
+key alt+c
+idle
+clipboard
+quit
+expect-exit

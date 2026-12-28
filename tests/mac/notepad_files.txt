@@ -1,0 +1,29 @@
+# app: NOTEPAD
+# Open and save panels get the right configuration; documents from the Finder; the title names the document.
+expect-title Notepad
+answer cancel
+menu "File/Open..."
+expect-alert "PANEL open"
+type "some text"
+answer "{OUT}/A long file name.txt"
+menu "File/Save As..."
+expect-alert "PANEL save"
+expect-title "A long file name.txt"
+type " and more"
+key cmd+s
+menu "File/New"
+expect-title "(Untitled)"
+answer "{OUT}/A long file name.txt"
+key cmd+o
+expect-alert "PANEL open"
+expect-title "A long file name.txt"
+windows
+shot opened
+set-clipboard "from outside"
+key cmd+v
+answer Cancel
+key cmd+n
+expect-alert "A long file name.txt"
+answer No
+key cmd+q
+expect-exit 4000

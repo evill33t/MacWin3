@@ -1,0 +1,23 @@
+#include <windows.h>
+#include "oldie.h"
+
+table TABLE
+BEGIN
+    "0123456789", 0x4142, "end\0"
+END
+
+main MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&First", IDM_FIRST
+    END
+END
+
+panel DIALOG 20, 20, 120, 90
+STYLE WS_POPUP | WS_CAPTION
+CAPTION "Files"
+BEGIN
+    LTEXT "", ID_PATH, 4, 4, 112, 10
+    LISTBOX ID_NAMES, 4, 18, 112, 68, LBS_STANDARD
+END

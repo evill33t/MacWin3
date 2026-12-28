@@ -1,0 +1,19 @@
+# app: T_TROUBLE/TROUBLE.EXE @WPS.EXE
+# copy: WPS
+# copy: T_GAUGE
+# exit: any
+# The task list and the open files of another program, then a DLL loaded and freed again.
+idle
+window WPS
+menus
+answer "{APP}/GAUGE.DLL"
+menu "File/Load Module..."
+idle
+click 100 160
+key home
+key g 2
+idle
+answer yes
+menu "Options/Free Module"
+idle
+screenshot wps.png

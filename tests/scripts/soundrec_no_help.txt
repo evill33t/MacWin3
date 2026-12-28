@@ -1,0 +1,8 @@
+# app: SOUNDREC
+# Help without WINHELP.EXE says what is missing; the program must not add that memory ran out.
+idle
+menu "Help/Search for Help on..."
+expect-log "MSGBOX Windows Help|Help needs the program WINHELP.EXE"
+idle
+expect-no-window "Sound Recorder Error"
+kill

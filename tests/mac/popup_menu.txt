@@ -1,0 +1,16 @@
+# app: CONFORM/CONFORM.EXE input
+# A program's own pop-up menu: it hears of the items the pointer comes to while the menu is open. The menu of an edit
+# field is not its business. F12 ends a line of INPUT.TXT.
+#
+# expect-file: {APP}/INPUT.TXT RBUTTONUP(0,200,200) INITMENU INITMENUPOPUP(0,0) MENUSELECT(item,8080) MENUSELECT(end,0) track=1 COMMAND(52,0)
+# expect-file: {APP}/INPUT.TXT RBUTTONUP(0,210,200) INITMENU INITMENUPOPUP(0,0) MENUSELECT(end,0) track=1
+idle
+key f12
+popup Second
+click 200 200 right
+idle
+key f12
+click 210 200 right
+idle
+key f12
+close

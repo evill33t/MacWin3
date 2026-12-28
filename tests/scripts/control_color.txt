@@ -1,0 +1,49 @@
+# app: CONTROL
+# A color scheme takes effect at once in every window and is kept in WIN.INI. "Windows Default" brings the
+# colors of the Mac back.
+idle
+menu "Settings/Color..."
+expect-window "Color"
+idle
+key end
+key up 2
+idle
+screenshot paper.png window
+key enter
+expect-no-window "Color"
+idle
+window "Control Panel"
+screenshot colors.png window
+pixel 420 180 E8DCC4
+# the palette shows with the chosen scheme
+menu "Settings/Color..."
+expect-window "Color"
+idle
+window "Color"
+click 125 275
+idle
+screenshot palette.png window
+key escape
+idle
+window "Control Panel"
+menu "Settings/Desktop..."
+expect-window "Desktop"
+idle
+window "Desktop"
+screenshot desktop.png window
+key escape
+idle
+window "Control Panel"
+menu "Settings/Color..."
+expect-window "Color"
+idle
+key end
+key enter
+expect-no-window "Color"
+idle
+pixel 420 180 E6E6E6
+quit
+expect-exit 5000
+# expect-file: {C}/WINDOWS/WIN.INI Hilight=
+# expect-file: {C}/WINDOWS/CONTROL.INI Paper=
+# expect-file: {C}/WINDOWS/CONTROL.INI [color schemes]

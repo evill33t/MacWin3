@@ -1,0 +1,25 @@
+# app: WINMINE
+# Mouse buttons, a tiny window, a dialog on top of a disabled owner
+expect-title Minesweeper
+shot start
+click 20 63
+shot one
+click 40 90 right
+click 60 90 ctrl-click
+shot flags
+menu "Game/Custom..."
+expect-windows 2
+shot custom
+windows
+expect-item "Game/New" disabled
+key tab
+type 12
+key enter
+expect-windows 1
+expect-key Minesweeper
+shot larger
+app inactive
+app active
+expect-key Minesweeper
+quit
+expect-exit 4000

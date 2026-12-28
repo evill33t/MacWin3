@@ -1,0 +1,37 @@
+# app: MPLAYER
+# Opens a wave and a MIDI file with the program's own dialog, plays, pauses and seeks; the other device has to go
+# away first. The scale changes between time and tracks.
+idle
+menu "Device/MIDI Sequencer..."
+expect-window "Open"
+type "canyon.mid"
+key enter
+expect-window "Media Player - CANYON.MID"
+idle
+window "Media Player"
+menu "Scale/Tracks"
+menu "Scale/Time"
+idle
+screenshot time.png window
+drag 32 34 200 34
+idle
+# the thumb has left its place and is in the middle
+pixel 32 34
+screenshot middle.png window
+click 34 74
+expect-window "CANYON.MID (playing)"
+wait 300
+click 94 74
+expect-window "CANYON.MID (paused)"
+click 154 74
+expect-window "CANYON.MID (stopped)"
+menu "Device/Sound..."
+expect-window "Open"
+type "chimes.wav"
+key enter
+expect-window "Media Player - CHIMES.WAV"
+idle
+window "Media Player"
+click 34 74
+wait 1500
+expect-window "CHIMES.WAV (stopped)"

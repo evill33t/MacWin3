@@ -1,0 +1,9 @@
+LIBRARY      CONFDLL
+DESCRIPTION  'MacWin3 conformance library'
+EXETYPE      WINDOWS 3.1
+CODE         PRELOAD FIXED
+DATA         PRELOAD FIXED SINGLE
+HEAPSIZE     2048
+EXPORTS
+    WEP          @1 RESIDENTNAME
+    DllLoads     @2

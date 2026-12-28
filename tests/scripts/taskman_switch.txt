@@ -1,0 +1,51 @@
+# app: PROGMAN
+# copy: NOTEPAD/NOTEPAD.EXE {C}/WINDOWS
+# copy: CALC/CALC.EXE {C}/WINDOWS
+# copy: TASKMAN/TASKMAN.EXE {C}/WINDOWS
+# Ctrl+Esc opens the Task List with all programs. It ends one, switches to another and arranges the windows.
+# Alt+Tab goes back and forth between the last two.
+idle
+menu "File/Run..."
+type notepad.exe
+key enter
+expect-window "Notepad"
+idle
+window "Program Manager"
+menu "File/Run..."
+type calc.exe
+key enter
+expect-window "Calculator"
+idle
+key ctrl+escape
+expect-window "Task List"
+idle
+tree
+screenshot list.png
+window "Task List"
+type P
+key enter
+expect-no-window "Task List"
+idle
+windows
+# expect-output: active "Program Manager"
+key ctrl+escape
+expect-window "Task List"
+idle
+window "Task List"
+type N
+key alt+e
+expect-no-window "Notepad"
+idle
+key alt+tab
+idle
+windows
+# expect-output: active dialog "Calculator"
+key ctrl+escape
+expect-window "Task List"
+idle
+window "Task List"
+key alt+t
+idle
+windows
+# expect-output: frame=640,24,1280,800 size=640x776 owner=0 "Program Manager"
+kill

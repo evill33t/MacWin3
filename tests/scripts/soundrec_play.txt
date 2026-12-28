@@ -1,0 +1,15 @@
+# app: SOUNDREC {APP}/TADA.WAV
+# exit: 1
+# The wave form follows the scroll bar, and playing ends at the end of the sound.
+idle
+expect-window "Sound Recorder - TADA.WAV"
+window Sound
+click 292 88
+idle
+tree
+screenshot sought.png window
+click 146 112
+wait 2200
+idle
+tree
+screenshot played.png window

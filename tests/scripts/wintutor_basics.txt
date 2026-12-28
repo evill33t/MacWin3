@@ -1,0 +1,41 @@
+# app: WINTUTOR
+# timeout: 60
+# The Windows Basics lesson by keyboard and mouse. It replaces windows by pictures of them, which it takes from a
+# DC of the whole screen, and keeps the image of a window it hides by validating the place.
+wait 3000
+type w
+wait 1500
+key enter
+wait 1500
+screenshot groups.png
+window "Windows Tutorial"
+# the picture of Program Manager: a white window, an arrow beside an icon
+pixel 500 280 FFFFFF
+pixel 386 137
+key enter
+expect-window "Program Manager"
+wait 1000
+# The demonstration opens the group and leaves a picture of that
+key enter
+expect-no-window "Program Manager" 8000
+wait 1500
+screenshot demo.png
+window "Windows Tutorial"
+pixel 500 280 FFFFFF
+key enter
+expect-window "Program Manager"
+wait 1000
+window "Program Manager"
+click 52 101 double
+expect-no-window "Program Manager"
+wait 1500
+screenshot opened.png
+# The question whether to leave is drawn on a DC of the screen, across all windows
+key escape
+wait 1000
+screenshot question.png
+window "Windows Tutorial"
+pixel 208 115 000000
+pixel 214 121 FFFFFF
+type y
+expect-exit

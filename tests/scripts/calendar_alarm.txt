@@ -1,0 +1,27 @@
+# app: CALENDAR
+# file: {C}/WINDOWS/WIN.INI
+# | [intl]
+# | sShortDate=d.M.yy
+# | iDate=1
+# | sDate=.
+# | iTime=1
+# | sTime=:
+# The alarm rings at its time and shows a window with the appointment.
+idle 300 8000
+window @active
+clock 08:58:30
+wait 1500
+key down 2
+type At nine
+key f5
+key down
+key up
+clock 08:59:57
+wait 5000
+windows
+key enter
+idle
+windows
+kill
+# expect-output: BEEP
+# expect-output: active dialog popup nocaption

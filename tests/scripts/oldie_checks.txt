@@ -1,0 +1,8 @@
+# app: T_OLDIE/OLDIE.EXE
+# env: MACWIN3_LOG=debug
+# expect-output: ok  done
+# reject-output: BAD
+# Habits of the time before Windows 3.1 in a program marked for 3.0; it checks itself.
+wait 600
+idle
+screenshot oldie.png

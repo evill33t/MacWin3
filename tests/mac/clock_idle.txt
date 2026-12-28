@@ -1,0 +1,12 @@
+# app: CLOCK
+# The clock redraws once a second and must not cost more than that
+expect-title Clock
+idle
+shot clock
+wait 500
+stats-reset
+wait 3000
+stats 2.5
+layer clock-layer
+quit
+expect-exit 4000

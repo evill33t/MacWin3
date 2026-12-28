@@ -1,0 +1,43 @@
+# app: WINFILE
+# file: {C}/A/LetterToMum.txt
+# | mum
+# file: {C}/A/ReportForMum.txt
+# | report
+# file: {C}/B/LetterToDad.doc
+# | dad
+# file: {C}/B/ReportForDad.doc
+# | dad's report
+# The two folders give the same short names to different letters. A letter that is copied or moved keeps its own long
+# name; what it must not get is that of the letter with the same short name in the other folder.
+idle
+window "File Manager"
+click 22 44
+idle 800 5000
+menu "File/Copy..."
+idle
+key alt+f
+type C:\A\LETTER~1.TXT
+key alt+t
+type C:\B
+key enter
+idle 800 5000
+window "File Manager"
+menu "File/Move..."
+idle
+key alt+f
+type C:\A\REPORT~1.TXT
+key alt+t
+type C:\B
+key enter
+idle 800 5000
+windows
+window "File Manager"
+menu "File/Exit"
+expect-exit 5000
+# expect-file: {C}/A/LetterToMum.txt mum
+# reject-file: {C}/A/ReportForMum.txt
+# expect-file: {C}/B/LetterToMum.txt mum
+# expect-file: {C}/B/ReportForMum.txt report
+# expect-file: {C}/B/LetterToDad.doc dad
+# reject-file: {C}/B/LetterToDad.txt
+# reject-file: {C}/B/ReportForDad.txt

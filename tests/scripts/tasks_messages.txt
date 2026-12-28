@@ -1,0 +1,21 @@
+# app: T_TASKS/TASKS.EXE
+# Two instances of one program: SendMessage with its answer, sending back meanwhile, ReplyMessage, the order of
+# posted messages, PostAppMessage and the activation messages when the user goes from one to the other.
+idle
+window "Tasks"
+menu "Test/Start"
+idle
+expect-window "Tasks partner"
+menu "Test/Send"
+idle
+menu "Test/Activate"
+idle
+screenshot tasks.png
+menu "Test/Close"
+idle
+window "Tasks partner"
+menu "Partner/Close"
+expect-exit 5000
+# expect-file: {C}/WINDOWS/TASKS.LOG done 100, 0 bad
+# expect-file: {C}/WINDOWS/TASKS.LOG done 101, 0 bad
+# expect-file: {C}/WINDOWS/TASKS.LOG done 108, 0 bad

@@ -1,0 +1,69 @@
+# app: CALC
+# file: {C}/WINDOWS/WIN.INI
+# | [intl]
+# | sDecimal=,
+# expect-output: "Cannot divide by zero."
+# expect-output: "Invalid value for this function."
+# expect-output: "Result of function is undefined."
+# expect-output: "Result is too large to store."
+# expect-output: CLIPBOARD text| 4,5
+# expect-output: STATIC id=413 "FFFFFFFF"
+# expect-output: STATIC id=413 " 3,605551275464"
+# Numeric errors reach the program's own handler, and it calculates on afterwards.
+idle 300 6000
+menu View/Scientific
+idle
+type 1/0=
+idle
+tree
+key escape
+type 1
+key f9
+type i@
+idle
+tree
+key escape
+type 0n
+idle
+tree
+key escape
+type 1x300*1x300=
+idle
+tree
+key escape
+# Pasted text is typed in, the result goes back to the clipboard.
+set-clipboard 1,5*3=
+key ctrl+v
+idle
+key ctrl+c
+idle
+clipboard
+key f5
+key escape
+type 1
+key f9
+idle
+tree
+key f6
+key escape
+# Standard deviation of 2, 4 and 9.
+key ctrl+s
+expect-window Statistics
+window Calculator
+click 200 300
+idle
+key escape
+type 2
+key insert
+idle
+type 4
+key insert
+idle
+type 9
+key insert
+idle
+key ctrl+d
+idle
+tree
+window Calculator
+quit

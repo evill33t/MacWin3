@@ -1,0 +1,36 @@
+# app: PROGMAN
+# copy: MORICONS/MORICONS.DLL
+# copy: T_STUDIO
+# exit: any
+# A program item with an icon from MORICONS.DLL, started from its group.
+idle
+menu "File/New..."
+idle
+type Tests
+key enter
+idle
+menu "File/New..."
+idle
+key enter
+idle
+type Studio
+key tab
+type D:\STUDIO.EXE
+idle
+key alt+i
+expect-window "Change Icon"
+type D:\MORICONS.DLL
+key enter
+idle
+window "Change Icon"
+click 190 70
+idle
+screenshot icons.png
+key enter
+idle
+window "Program Item"
+click 382 21
+idle
+window "Program Manager"
+menu "File/Open"
+expect-window Studio 10000

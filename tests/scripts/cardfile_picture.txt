@@ -1,0 +1,50 @@
+# app: CARDFILE
+# copy: PBRUSH/PBRUSH.EXE
+# copy: PBRUSH/PBRUSH.DLL
+# timeout: 60
+# A picture from Paintbrush on a card survives saving and reading.
+idle 300 8000
+window @active
+type a card with a picture
+menu "Edit/Picture"
+menu "Edit/Insert Object..."
+expect-window "Insert"
+key p
+wait 100
+key enter
+expect-window "Paintbrush" 8000
+idle 300
+window "Paintbrush"
+click 40 255
+click 200 520
+drag 100 40 180 100
+click 40 195
+click 150 520
+drag 90 45 360 380
+wait 300
+answer yes
+menu "File/#10"
+expect-no-window "Paintbrush" 8000
+idle 300
+window @active
+drag 100 160 200 200
+idle
+screenshot a.png window
+menu "File/Save As..."
+expect-window "Save As"
+type c:\pics.crd
+key enter
+expect-window "Cardfile - PICS.CRD"
+menu "File/New"
+expect-window "(Untitled)"
+answer {C}/PICS.CRD
+menu "File/Open..."
+expect-window "Cardfile - PICS.CRD"
+idle 300
+screenshot b.png window
+pixel 122 172 000000
+answer ok
+menu "File/Print All"
+expect-log "PRINT Cardfile - PICS.CRD|1|"
+kill
+# expect-file: {C}/PICS.CRD PBrush

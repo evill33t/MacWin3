@@ -1,0 +1,12 @@
+# app: T_PLASMA/PLASMA.EXE
+# A game goes full screen with F and back: the menu bar makes room and returns.
+expect-title "Plasma"
+wait 300
+expect-menu-bar shown
+key f
+expect-menu-bar hidden
+wait 300
+key f
+expect-menu-bar shown
+quit
+expect-exit 4000

@@ -1,0 +1,15 @@
+# app: CALC
+# Buttons by mouse and keyboard; the numeric keypad's Enter key
+expect-title Calculator
+idle
+shot standard
+type 12*12
+key numenter
+key cmd+c
+expect-clipboard " 144"
+menu "View/Scientific"
+idle
+shot scientific
+windows
+quit
+expect-exit 4000

@@ -1,0 +1,27 @@
+# app: T_TROUBLE/TROUBLE.EXE
+# env: MACWIN3_LOG=debug
+# exit: 7
+# expect-output: trouble: hello debugger
+# expect-output: LogParamError 6040 in USER.47 ISWINDOW
+# expect-output: LogError 0040
+# The walks of TOOLHELP, an interrupt handler that survives a fault, and notifications while another copy runs.
+idle
+menu "Watch/Walk"
+idle
+menu "Watch/Clear"
+menu "Watch/Survive a Fault"
+idle
+menu "Watch/Events"
+menu "Say/Debug String"
+menu "Say/Parameter Error"
+menu "Say/Error"
+menu "Say/Trace"
+menu "Watch/Run Second Copy"
+expect-window second
+window second
+close
+expect-no-window second
+window Trouble
+menu "Watch/Events"
+idle
+screenshot events.png

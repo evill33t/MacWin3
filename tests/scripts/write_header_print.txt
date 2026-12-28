@@ -1,0 +1,24 @@
+# app: WRITE {APP}/README.WRI
+# timeout: 60
+# expect-file: {OUT}/print-1.pdf /Count 28
+# The header is typed in a window of its own while its dialog stays open; Alt+F6 goes from one to the other.
+# The number of printed pages depends on every line break, so it shows when text is measured differently.
+idle 300 8000
+window @active
+menu "Document/Header..."
+expect-window "Page Header"
+window "HEADER"
+type My header text - page 
+window "Page Header"
+key alt+f6
+wait 100
+key alt+i
+wait 200
+key alt+p
+key alt+r
+expect-no-window "Page Header"
+window "Write - README.WRI"
+answer ok
+menu "File/Print..."
+expect-log "PRINT Write - README.WRI" 30000
+kill

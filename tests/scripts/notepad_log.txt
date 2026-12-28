@@ -1,0 +1,21 @@
+# app: NOTEPAD {APP}/DIARY.TXT
+# file: {APP}/DIARY.TXT
+# | .LOG
+# | first entry
+# A file that starts with .LOG gets the time and date appended whenever it is opened.
+idle
+clock 1999-10-23 14:05
+menu "Edit/Select All"
+menu "Edit/Copy"
+clipboard
+expect-log "CLIPBOARD text|.LOG\\nfirst entry\\n\\n"
+menu "File/Save"
+answer "{APP}/DIARY.TXT"
+menu "File/Open..."
+idle
+type written
+menu "File/Save"
+quit
+expect-exit
+# expect-file: {APP}/DIARY.TXT 1999
+# expect-file: {APP}/DIARY.TXT written

@@ -1,0 +1,32 @@
+# app: PROGMAN
+# copy: CLIPBRD/CLIPBRD.EXE {C}/WINDOWS
+# copy: NOTEPAD/NOTEPAD.EXE {C}/WINDOWS
+# file: {C}/WINDOWS/TEXT.TXT
+# | shared words
+# Three programs at once: one started from Program Manager comes up active, and what Notepad copies shows up in
+# the viewer, which can save it. (Nobody quits Program Manager here: it would ask whether to end Windows.)
+idle
+menu "File/Run..."
+type clipbrd.exe
+key enter
+expect-window "Clipboard Viewer"
+idle
+window "Program Manager"
+moveto 10 30
+resize 300 200
+menu "File/Run..."
+type notepad.exe c:\windows\text.txt
+key enter
+expect-window "Notepad - TEXT.TXT"
+idle
+windows
+key ctrl+a
+key ctrl+c
+idle
+window "Clipboard Viewer"
+answer "{OUT}/shared.clp"
+menu "File/Save As..."
+idle
+kill
+# expect-output: active "Notepad - TEXT.TXT"
+# expect-file: {OUT}/shared.clp shared words

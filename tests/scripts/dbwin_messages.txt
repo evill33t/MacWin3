@@ -1,0 +1,16 @@
+# app: T_TROUBLE/TROUBLE.EXE @DBWIN.EXE
+# copy: DBWIN
+# exit: 7
+# expect-file: {OUT}/buffer.txt trace 42 words
+# Debug output of one program shows up in another one. DBWIN closes by posting WM_QUIT and destroys its window after
+# the message loop; the program that is next in line must be asked to quit nevertheless (exit code 7 is Trouble's).
+idle
+window Trouble
+menu "Say/Debug String"
+menu "Say/Trace"
+idle
+window "Debug Messages"
+click 300 300
+answer "{OUT}/buffer.txt"
+menu "File/Save Buffer As..."
+idle

@@ -1,0 +1,25 @@
+# app: NOTEPAD {APP}/TEXT.TXT
+# file: {APP}/TEXT.TXT
+# | one Apple
+# | two apple
+# | three APPLE pie
+# The modeless Find dialog, Find Next, and the message at the end of the file.
+idle
+menu "Search/Find..."
+expect-window Find
+type apple
+key enter
+idle
+key enter
+idle
+key esc
+expect-no-window Find
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|apple"
+key f3
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|APPLE"
+key f3
+expect-log "MSGBOX Notepad|Cannot find"

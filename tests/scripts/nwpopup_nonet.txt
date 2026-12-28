@@ -1,0 +1,4 @@
+# app: NWPOPUP
+# exit: 2
+# Without a NetWare driver the program ends at once with code 2, without any message.
+expect-exit

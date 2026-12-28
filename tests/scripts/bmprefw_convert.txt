@@ -1,0 +1,8 @@
+# app: BMPREFW
+# copy: ./files/PICTURE.BMP
+# expect-file: {APP}/PICTURE.REF
+idle
+answer "{APP}/PICTURE.BMP"
+menu "File/#1"
+idle
+screenshot bmpref.png

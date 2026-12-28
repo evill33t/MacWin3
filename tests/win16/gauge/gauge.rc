@@ -1,0 +1,5 @@
+#include <windows.h>
+STRINGTABLE
+BEGIN
+    1 "%d percent"
+END

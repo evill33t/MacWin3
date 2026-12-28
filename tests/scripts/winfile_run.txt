@@ -1,0 +1,49 @@
+# app: WINFILE
+# copy: NOTEPAD/NOTEPAD.EXE {C}/WINDOWS
+# copy: CALC/CALC.EXE {C}/TESTDIR
+# file: {C}/TESTDIR/ONE.TXT
+# | first
+# file: {C}/TESTDIR/TWO.TXT
+# | second
+# file: {C}/TESTDIR/THREE.BAK
+# | third
+# file: {C}/TESTDIR/A long file name.txt
+# | long
+# file: {C}/TESTDIR/ALPHA/INSIDE.TXT
+# | inside
+# A double click on a document starts its program; long names of the Mac travel as short ones. Search finds files in
+# subdirectories. The view and the windows are saved on exit.
+idle
+window "File Manager"
+click 22 44
+idle 800 5000
+click 60 85
+idle 800 5000
+click 520 101 double
+expect-window "Notepad - ALONGF~1.TXT"
+idle 400
+window "Notepad"
+key ctrl+end
+type and more
+menu "File/Save"
+menu "File/Exit"
+expect-no-window "Notepad"
+window "File Manager"
+menu "File/Search..."
+idle
+type IN*.TXT
+key tab
+key home
+key shift+end
+type C:\TESTDIR
+key enter
+idle 800 5000
+screenshot search.png window
+menu "Window/Tile"
+idle
+menu "View/All File Details"
+idle 800
+menu "File/Exit"
+expect-exit 5000
+# expect-file: {C}/WINDOWS/WINFILE.INI Window=
+# expect-file: {C}/WINDOWS/WINFILE.INI C:\TESTDIR\*.*

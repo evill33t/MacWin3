@@ -1,0 +1,6 @@
+# app: T_TROUBLE/TROUBLE.EXE
+# exit: any
+# expect-output: This was a fatal error.
+idle
+menu "Break/Fatal App Exit"
+expect-exit

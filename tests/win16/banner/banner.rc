@@ -1,0 +1,24 @@
+#include <windows.h>
+Banner MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Print in Bands", 10
+        MENUITEM "Print with &Escapes Only", 11
+        MENUITEM "Print the 3.1 &Way", 12
+        MENUITEM "Print and &Cancel", 13
+        MENUITEM "Print &Metafile", 14
+        MENUITEM SEPARATOR
+        MENUITEM "Printer &Setup", 20
+        MENUITEM "Printer &Facts", 21
+    END
+END
+Abort DIALOG 40, 40, 120, 50
+STYLE WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+CAPTION "Banner"
+FONT 8, "Helv"
+BEGIN
+    CTEXT "Sending", -1, 0, 8, 120, 8
+    CTEXT "page", 100, 0, 18, 120, 8
+    DEFPUSHBUTTON "Cancel", IDCANCEL, 40, 32, 40, 14, WS_GROUP
+END

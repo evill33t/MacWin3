@@ -1,0 +1,103 @@
+# app: PBRUSH
+# timeout: 90
+# expect-file: {APP}/MINE.PAL
+# Text in a large font with its styles, the caret, a changed palette colour that is saved and loaded again, and Undo.
+# Coordinates: the picture begins at 79,3 in the window; tools are on its left, colours below it.
+idle 200 8000
+window Paintbrush
+click 428 481
+click 264 481 right
+click 56 68
+click 99 113
+menu "Text/Fonts..."
+expect-window "Font" 8000
+window "Font"
+key alt+f
+type Arial
+key alt+s
+type 72
+idle
+key enter
+expect-no-window "Font" 8000
+idle
+window Paintbrush
+type l
+idle
+pixel 112 48 0000FF
+pixel 112 78 0000FF
+pixel 112 108 0000FF
+pixel 123 78 FFFFFF
+# Outline draws the edge in the right colour, Regular takes it back
+menu "Text/Outline"
+idle
+pixel 112 78 0000FF
+pixel 105 78 FF0000
+screenshot {OUT}/outline.png
+menu "Text/Regular"
+idle
+pixel 112 78 0000FF
+key backspace
+idle
+pixel 112 78 FFFFFF
+type l
+idle
+click 479 403
+idle
+pixel 112 78 0000FF
+pixel 123 78 FFFFFF
+key escape
+# A new palette colour, typed as numbers
+click 264 481
+menu "Options/Edit Colors..."
+expect-window "Edit Colors" 8000
+window "Edit Colors"
+click 290 21 double
+type 12
+click 290 51 double
+type 200
+click 290 80 double
+type 99
+idle
+key enter
+expect-no-window "Edit Colors" 8000
+idle
+window Paintbrush
+pixel 264 476 0CC863
+click 56 244
+drag 179 203 239 263
+pixel 209 233 0CC863
+menu "Edit/Undo"
+idle
+pixel 209 233 FFFFFF
+menu "Options/Save Colors..."
+expect-window "Save Colors As" 8000
+window "Save Colors As"
+type MINE.PAL
+key enter
+expect-no-window "Save Colors As" 8000
+idle
+window Paintbrush
+# Reset brings red back, the saved file the new colour
+menu "Options/Edit Colors..."
+expect-window "Edit Colors" 8000
+window "Edit Colors"
+click 273 110
+idle
+click 80 112
+expect-no-window "Edit Colors" 8000
+idle
+window Paintbrush
+pixel 264 476 FF0000
+menu "Options/Get Colors..."
+expect-window "Get Colors" 8000
+window "Get Colors"
+type MINE.PAL
+key enter
+expect-no-window "Get Colors" 8000
+idle
+window Paintbrush
+pixel 264 476 0CC863
+screenshot {OUT}/colors.png
+answer no
+quit
+expect-exit 8000

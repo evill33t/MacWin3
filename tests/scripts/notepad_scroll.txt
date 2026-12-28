@@ -1,0 +1,232 @@
+# app: NOTEPAD {APP}/LINES.TXT
+# file: {APP}/LINES.TXT
+# | Row000
+# | Row001
+# | Row002
+# | Row003
+# | Row004
+# | Row005
+# | Row006
+# | Row007
+# | Row008
+# | Row009
+# | Row010
+# | Row011
+# | Row012
+# | Row013
+# | Row014
+# | Row015
+# | Row016
+# | Row017
+# | Row018
+# | Row019
+# | Row020
+# | Row021
+# | Row022
+# | Row023
+# | Row024
+# | Row025
+# | Row026
+# | Row027
+# | Row028
+# | Row029
+# | Row030
+# | Row031
+# | Row032
+# | Row033
+# | Row034
+# | Row035
+# | Row036
+# | Row037
+# | Row038
+# | Row039
+# | Row040
+# | Row041
+# | Row042
+# | Row043
+# | Row044
+# | Row045
+# | Row046
+# | Row047
+# | Row048
+# | Row049
+# | Row050
+# | Row051
+# | Row052
+# | Row053
+# | Row054
+# | Row055
+# | Row056
+# | Row057
+# | Row058
+# | Row059
+# | Row060
+# | Row061
+# | Row062
+# | Row063
+# | Row064
+# | Row065
+# | Row066
+# | Row067
+# | Row068
+# | Row069
+# | Row070
+# | Row071
+# | Row072
+# | Row073
+# | Row074
+# | Row075
+# | Row076
+# | Row077
+# | Row078
+# | Row079
+# | Row080
+# | Row081
+# | Row082
+# | Row083
+# | Row084
+# | Row085
+# | Row086
+# | Row087
+# | Row088
+# | Row089
+# | Row090
+# | Row091
+# | Row092
+# | Row093
+# | Row094
+# | Row095
+# | Row096
+# | Row097
+# | Row098
+# | Row099
+# | Row100
+# | Row101
+# | Row102
+# | Row103
+# | Row104
+# | Row105
+# | Row106
+# | Row107
+# | Row108
+# | Row109
+# | Row110
+# | Row111
+# | Row112
+# | Row113
+# | Row114
+# | Row115
+# | Row116
+# | Row117
+# | Row118
+# | Row119
+# | Row120
+# | Row121
+# | Row122
+# | Row123
+# | Row124
+# | Row125
+# | Row126
+# | Row127
+# | Row128
+# | Row129
+# | Row130
+# | Row131
+# | Row132
+# | Row133
+# | Row134
+# | Row135
+# | Row136
+# | Row137
+# | Row138
+# | Row139
+# | Row140
+# | Row141
+# | Row142
+# | Row143
+# | Row144
+# | Row145
+# | Row146
+# | Row147
+# | Row148
+# | Row149
+# | Row150
+# | Row151
+# | Row152
+# | Row153
+# | Row154
+# | Row155
+# | Row156
+# | Row157
+# | Row158
+# | Row159
+# | Row160
+# | Row161
+# | Row162
+# | Row163
+# | Row164
+# | Row165
+# | Row166
+# | Row167
+# | Row168
+# | Row169
+# | Row170
+# | Row171
+# | Row172
+# | Row173
+# | Row174
+# | Row175
+# | Row176
+# | Row177
+# | Row178
+# | Row179
+# | Row180
+# | Row181
+# | Row182
+# | Row183
+# | Row184
+# | Row185
+# | Row186
+# | Row187
+# | Row188
+# | Row189
+# | Row190
+# | Row191
+# | Row192
+# | Row193
+# | Row194
+# | Row195
+# | Row196
+# | Row197
+# | Row198
+# | Row199
+# The window follows the wheel at once, and the thumb is where the text is: it can be grabbed at the lower end
+# after Ctrl+End and at the upper end after Ctrl+Home. Notepad draws its bars itself around an EDIT without any.
+idle
+window Notepad
+wheel -10 200 200
+idle
+click 9 8
+key shift+end
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|Row010"
+key ctrl+end
+idle
+drag 752 490 752 10
+idle
+click 9 8
+key shift+end
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|Row000"
+key ctrl+home
+idle
+drag 752 26 752 600
+idle
+click 9 200
+key shift+home
+key shift+end
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|Row1"

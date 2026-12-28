@@ -1,0 +1,13 @@
+# app: NOTEPAD
+# options: --dark
+# Dark mode covers the program's own area as well as the title bar.
+expect-title Notepad
+type "dark"
+idle
+shot dark
+pixel 300 150 171717
+key cmd+a
+key opt+backspace
+answer No
+quit
+expect-exit 4000

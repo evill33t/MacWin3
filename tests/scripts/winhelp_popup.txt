@@ -1,0 +1,26 @@
+# app: WINHELP {APP}/WINHELP.HLP
+# A pop-up topic comes up over the main window, lets the screen show through around its shadow, and goes away with
+# the next key. With "Always on Top" the dialogs stay in front of the window they belong to.
+idle
+window "How to Use Help"
+key tab
+key enter
+idle
+screenshot popup.png
+window @screen
+# below the frame, left of the shadow: would be white if the window were opaque
+pixel 238 490
+window "How to Use Help"
+key escape
+idle
+menu "Help/Always on Top"
+menu "Bookmark/Define..."
+expect-window "Bookmark Define"
+windows
+screenshot dialog.png
+window @screen
+# the line below the title bar of the dialog, where the window behind it is white
+pixel 600 83
+key escape
+expect-no-window "Bookmark Define"
+# reject-output: PIXEL FFFFFF

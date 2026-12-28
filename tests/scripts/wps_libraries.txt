@@ -1,0 +1,23 @@
+# app: T_TROUBLE/TROUBLE.EXE @WPS.EXE
+# env: MACWIN3_LOG=api
+# copy: WPS
+# copy: SFINST
+# copy: SFFLEX
+# exit: any
+# reject-output: is a library and cannot be started
+# Libraries with the extension EXE can be loaded, though not started.
+idle
+window WPS
+answer "{APP}/SFINST.EXE"
+menu "File/Load Module..."
+idle
+answer "{APP}/CAN_ADF.EXE"
+menu "File/Load Module..."
+idle
+answer "{APP}/SF4019.EXE"
+menu "File/Load Module..."
+idle
+answer "{APP}/SFFLEX.EXE"
+menu "File/Load Module..."
+idle
+screenshot wps.png

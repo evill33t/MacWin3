@@ -1,0 +1,144 @@
+# app: CALC
+# timeout: 60
+# file: {C}/WINDOWS/WIN.INI
+# | [intl]
+# | sDecimal=,
+# | sThousand=.
+# Scientific functions, typed with the shortcut keys, and what the display shows. The decimal separator is set above.
+# expect-output: STATIC id=413 " 2,302585092994"
+# expect-output: STATIC id=413 " 3,14159265359"
+# expect-output: STATIC id=413 " 1,414213562373"
+# expect-output: STATIC id=413 " 2,718281828459"
+# expect-output: STATIC id=413 " 1,175201193644"
+# expect-output: STATIC id=413 " 1,543080634815"
+# expect-output: STATIC id=413 " 0,7615941559558"
+# expect-output: STATIC id=413 " 0,8813735870195"
+# expect-output: STATIC id=413 " 1,316957896925"
+# expect-output: STATIC id=413 " 0,5493061443341"
+# expect-output: STATIC id=413 " 2,432902008177e+018"
+# expect-output: STATIC id=413 " 3628800,"
+# expect-output: STATIC id=413 " 1024,"
+# expect-output: STATIC id=413 " 343,"
+# expect-output: STATIC id=413 " 0,3333333333333"
+# expect-output: STATIC id=413 " 1,5e+003"
+# expect-output: STATIC id=413 " 0,75"
+# expect-output: STATIC id=413 "-6,"
+# expect-output: STATIC id=413 " 30,"
+idle 300 6000
+menu View/Scientific
+idle
+key escape
+type 10
+type n
+idle
+tree
+key escape
+type p
+idle
+tree
+key escape
+type 2
+type i
+type @
+idle
+tree
+key escape
+type 1
+type i
+type n
+idle
+tree
+key escape
+type 1
+type h
+type s
+idle
+tree
+key escape
+type 1
+type h
+type o
+idle
+tree
+key escape
+type 1
+type h
+type t
+idle
+tree
+key escape
+type 1
+type i
+type h
+type s
+idle
+tree
+key escape
+type 2
+type i
+type h
+type o
+idle
+tree
+key escape
+type 0,5
+type i
+type h
+type t
+idle
+tree
+key escape
+type 20
+type !
+idle
+tree
+key escape
+type 10
+type !
+idle
+tree
+key escape
+type 2
+type y
+type 10
+type =
+idle
+tree
+key escape
+type 7
+type #
+idle
+tree
+key escape
+type 1
+type /
+type 3
+type =
+idle
+tree
+key escape
+type 1,5
+type x
+type 3
+type =
+idle
+tree
+key escape
+type 3,75
+type i
+type ;
+idle
+tree
+key escape
+type 5
+type ~
+idle
+tree
+key escape
+type 0,5
+type i
+type s
+idle
+tree
+quit
+expect-exit

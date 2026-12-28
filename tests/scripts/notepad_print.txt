@@ -1,0 +1,23 @@
+# app: NOTEPAD {APP}/TABLE.TXT
+# file: {APP}/TABLE.TXT
+# | iiii|column
+# | WWWW|column
+# Page Setup keeps its values and refuses margins that leave no room. Notepad selects no font for the printer, so
+# the paper gets a typewriter face: in a proportional one the columns of a text file fall apart.
+idle
+menu "File/Page Setup..."
+expect-window "Page Setup"
+type "Top of &f"
+key tab 2
+type 90
+key enter
+expect-log "Margin values are not correct"
+window "Page Setup"
+key esc
+expect-no-window "Page Setup"
+window Notepad
+menu "File/Print"
+expect-log "PRINT Notepad"
+idle
+expect-no-window "Page Setup"
+# expect-file: {OUT}/print-1.pdf CourierNew

@@ -1,0 +1,102 @@
+# app: PBRUSH
+# timeout: 90
+# Pick and scissors: move, copy with Ctrl, flip, inverse, shrink and grow, tilt, cut, paste. Outlines leave no traces.
+# Coordinates: the picture begins at 79,3 in the window; tools are on its left, colours below it.
+idle 200 8000
+window Paintbrush
+click 264 481
+click 264 481 right
+click 56 244
+click 46 414
+drag 99 23 119 63
+click 428 481
+click 428 481 right
+drag 139 23 159 63
+# White as background colour: it fills what a cutout leaves behind
+click 182 481 right
+click 56 24
+drag 89 13 169 73
+pixel 109 43 FF0000
+pixel 149 43 0000FF
+menu "Pick/Flip Horizontal"
+idle
+pixel 109 43 0000FF
+pixel 149 43 FF0000
+menu "Pick/Inverse"
+idle
+pixel 109 43 FFFF00
+pixel 149 43 00FFFF
+pixel 129 43 000000
+menu "Pick/Inverse"
+idle
+pixel 129 43 FFFFFF
+# Moving leaves white behind, Ctrl leaves the original
+drag 129 43 329 43
+pixel 109 43 FFFFFF
+pixel 309 43 0000FF
+pixel 349 43 FF0000
+drag 329 43 329 143 ctrl
+pixel 309 43 0000FF
+pixel 309 143 0000FF
+pixel 349 143 FF0000
+# A click elsewhere ends the selection
+click 579 403
+idle
+pixel 289 113 FFFFFF
+pixel 369 173 FFFFFF
+pixel 289 13 FFFFFF
+# Shrink and grow: twice the size
+click 56 24
+drag 289 13 369 73
+menu "Pick/Shrink + Grow"
+drag 99 203 259 323
+idle
+pixel 139 263 0000FF
+pixel 219 263 FF0000
+pixel 179 263 FFFFFF
+menu "Pick/Shrink + Grow"
+# Tilt: the bottom moves, the top stays
+menu "Pick/Tilt"
+drag 399 203 459 203
+idle
+idle
+screenshot {OUT}/tilt.png
+menu "Pick/Tilt"
+click 679 403
+idle
+# Cut empties the area, Paste puts it into the corner
+click 56 24
+drag 289 113 369 173
+menu "Edit/Cut"
+idle
+pixel 309 143 FFFFFF
+menu "Edit/Paste"
+idle
+pixel 99 33 0000FF
+pixel 139 33 FF0000
+drag 119 33 519 333
+click 679 23
+idle
+pixel 499 333 0000FF
+pixel 539 333 FF0000
+pixel 99 33 FFFFFF
+# Scissors cut along a free line
+click 20 24
+down 291 15
+move 329 15
+move 329 71
+move 291 71
+move 291 15
+up 291 15
+idle
+drag 309 43 409 43
+idle
+click 679 23
+idle
+pixel 309 43 FFFFFF
+pixel 409 43 0000FF
+pixel 349 43 FF0000
+screenshot {OUT}/pick.png
+answer no
+quit
+expect-exit 8000

@@ -1,0 +1,31 @@
+#include <windows.h>
+Trouble MENU
+BEGIN
+    POPUP "&Break"
+    BEGIN
+        MENUITEM "&General Protection Fault", 101
+        MENUITEM "&Divide by Zero", 102
+        MENUITEM "Call to &Nowhere", 103
+        MENUITEM "&Stack Overflow", 104
+        MENUITEM "&Fatal Exit", 105
+        MENUITEM "Fatal &App Exit", 106
+        MENUITEM "&Write to Code", 107
+    END
+    POPUP "&Say"
+    BEGIN
+        MENUITEM "&Debug String", 201
+        MENUITEM "&Parameter Error", 202
+        MENUITEM "&Error", 203
+        MENUITEM "&Trace", 204
+    END
+    POPUP "&Watch"
+    BEGIN
+        MENUITEM "&Events", 301
+        MENUITEM "&Task Switches", 302
+        MENUITEM "&Run Second Copy", 303
+        MENUITEM "&Load Library", 304
+        MENUITEM "&Walk", 305
+        MENUITEM "&Survive a Fault", 306
+        MENUITEM "&Clear", 307
+    END
+END

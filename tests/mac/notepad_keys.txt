@@ -1,0 +1,38 @@
+# app: NOTEPAD
+# Mac habits: Command and Option with the cursor keys, Option-Delete, dead state after a dialog opened with Return.
+expect-title Notepad
+type "one two three"
+key cmd+left
+type "A"
+key cmd+right
+type "Z"
+key opt+left
+type "-"
+key cmd+a
+key cmd+c
+expect-clipboard "Aone two -threeZ"
+key right
+key opt+backspace
+key cmd+a
+key cmd+x
+expect-clipboard "Aone two -three"
+type "first"
+key enter
+type "second"
+key cmd+up
+type "1"
+key cmd+down
+type "2"
+key cmd+a
+key cmd+c
+expect-clipboard "1first\nsecond2"
+key cmd+f
+expect-windows 2
+shot find
+key cmd+.
+expect-windows 1
+key shift+f10
+key f5
+answer No
+key cmd+w
+expect-exit 4000

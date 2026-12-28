@@ -1,0 +1,49 @@
+# app: WRITE
+# copy: PBRUSH/PBRUSH.EXE
+# copy: PBRUSH/PBRUSH.DLL
+# timeout: 60
+# A Paintbrush picture is embedded, saved, read again and printed.
+idle 300 8000
+window @active
+type Before the picture
+key enter
+menu "Edit/Insert Object..."
+expect-window "Insert"
+key p
+wait 100
+key enter
+expect-window "Paintbrush" 8000
+idle 300
+window "Paintbrush"
+click 40 255
+click 200 520
+drag 100 40 280 100
+wait 300
+answer yes
+menu "File/#10"
+expect-no-window "Paintbrush" 8000
+idle 300
+window "Write"
+windows
+screenshot a.png window
+menu "File/Save As..."
+expect-window "Save As"
+type c:\pic
+key enter
+expect-window "Write - PIC.WRI"
+menu "File/New"
+expect-window "(Untitled)"
+menu "File/Open..."
+expect-window "Open"
+type c:\pic.wri
+key enter
+expect-window "Write - PIC.WRI"
+idle 300
+screenshot b.png window
+pixel 126 86 000000
+pixel 126 130 FFFFFF
+answer ok
+menu "File/Print..."
+expect-log "PRINT Write - PIC.WRI" 15000
+kill
+# expect-file: {C}/PIC.WRI PBrush

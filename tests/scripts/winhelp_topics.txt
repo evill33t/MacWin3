@@ -1,0 +1,52 @@
+# app: WINHELP {APP}/WINHELP.HLP
+# Jumps, Back, History, keyword search, copying a topic, a bookmark, an annotation and a printed topic.
+idle
+window "How to Use Help"
+# The underline of a jump. Help shows jumps in green only on displays with a countable number of colours.
+pixel 30 195 008000
+key tab 3
+key enter
+idle
+menu "Edit/Copy..."
+expect-window "Copy"
+key alt+c
+expect-no-window "Copy"
+expect-window "How to Use Help"
+clipboard
+expect-log "CLIPBOARD text|Help Basics"
+window "How to Use Help"
+click 210 10
+expect-window "Windows Help History"
+window "Windows Help History"
+close
+expect-no-window "Windows Help History"
+window "How to Use Help"
+click 150 10
+idle
+pixel 30 195 008000
+click 90 10
+expect-window "Search"
+type "jum"
+key enter
+idle
+key enter
+expect-no-window "Search"
+menu "Bookmark/Define..."
+expect-window "Bookmark Define"
+type "My place"
+key enter
+idle
+menu "Edit/Annotate..."
+expect-window "Annotate"
+type "A note of my own"
+key alt+s
+expect-no-window "Annotate"
+click 30 10
+idle
+pixel 30 195 008000
+menu "Bookmark/1 My place"
+idle
+menu "File/Print Topic"
+expect-log "PRINT Printing"
+idle
+expect-no-window "Print Topic"

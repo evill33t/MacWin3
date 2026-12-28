@@ -1,0 +1,6 @@
+# app: T_BIGMEM/BIGMEM.EXE
+# env: MACWIN3_LOG=debug
+# timeout: 60
+# expect-output: done, 33 good and 0 bad
+# Huge memory, _hread and _hwrite, Catch and Throw, floating point, large bitmaps; the program checks itself.
+idle 400 40000

@@ -1,0 +1,10 @@
+# app: SOL
+# Dragging the corner of a window back and forth must not leave the pictures of all sizes in memory.
+expect-title Solitaire
+live 900 650 40
+live 600 480 40
+live 900 650 40
+idle
+expect-memory 200
+quit
+expect-exit 4000

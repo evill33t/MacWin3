@@ -1,0 +1,47 @@
+# app: NOTEPAD {APP}/FIRST.TXT
+# file: {APP}/FIRST.TXT
+# | first
+# file: {APP}/A long name with spaces.txt
+# | long
+# Save, Save As under a long Mac name, and all three answers to "the text has changed".
+idle
+type "1 "
+menu "File/Save"
+answer "{OUT}/Another-long-name.for-the-Mac.txt"
+menu "File/Save As..."
+expect-window ANOTHE
+type "2 "
+answer Cancel
+menu "File/New"
+expect-log "has changed"
+expect-window ANOTHE
+answer Yes
+menu "File/New"
+expect-window Untitled
+answer "{APP}/A long name with spaces.txt"
+menu "File/Open..."
+expect-window ALONGN
+key end
+type " text"
+menu "File/Save"
+type " lost"
+answer No
+menu "File/New"
+expect-window Untitled
+answer "{APP}/A long name with spaces.txt"
+menu "File/Open..."
+expect-window ALONGN
+menu "Edit/Select All"
+menu "Edit/Copy"
+clipboard
+expect-log "CLIPBOARD text|long text\\n"
+type unsaved
+answer Cancel
+close
+expect-window ALONGN
+answer No
+close
+expect-exit
+# expect-file: {APP}/FIRST.TXT 1 first
+# expect-file: {OUT}/Another-long-name.for-the-Mac.txt 1 2 first
+# reject-output: Untitled) file

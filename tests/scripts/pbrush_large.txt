@@ -1,0 +1,59 @@
+# app: PBRUSH CHESS.BMP
+# timeout: 90
+# expect-output: PRINT Paintbrush - CHESS.BMP|1|
+# A picture larger than 64 KB is loaded and printed in bands; the last one is shorter. Also zooming and scrolling.
+# Coordinates: the picture begins at 79,3 in the window; tools are on its left, colours below it.
+idle 200 8000
+window Paintbrush
+expect-window "CHESS.BMP" 8000
+idle
+pixel 79 3 000000
+pixel 81 443 FFFFFF
+# Zoom in, change two pixels, zoom out
+menu "View/Zoom In"
+idle
+click 179 83
+idle
+click 264 481
+click 56 156
+click 479 303
+idle
+click 487 303
+idle
+menu "View/Zoom Out"
+idle
+move 719 443
+pixel 229 120 FF0000
+pixel 230 120 FF0000
+pixel 231 120 000000
+pixel 228 120 000000
+pixel 229 121 000000
+# The whole picture, pasted into and back again
+menu "View/Zoom Out"
+idle
+set-clipboard-image {APP}/LEAVES.BMP
+menu "Edit/Paste"
+idle
+click 679 403
+idle
+menu "View/Zoom In"
+idle
+clipboard
+click 56 24
+drag 79 3 278 152
+menu "Edit/Copy"
+idle
+clipboard {OUT}/copy.png
+answer print
+menu "File/Print..."
+expect-window "Print" 8000
+window "Print"
+key enter
+expect-no-window "Print" 8000
+idle
+window Paintbrush
+expect-log PRINT 15000
+screenshot {OUT}/chess.png
+answer no
+quit
+expect-exit 8000

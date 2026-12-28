@@ -1,0 +1,28 @@
+# app: CLIPBRD
+# The viewer follows the clipboard: new text appears, its formats are in the Display menu, Delete empties both.
+# expect-output: OEM Text  #7
+idle
+set-clipboard "Hello from the Mac"
+wait 1500
+idle
+menus
+menu "Display/OEM Text"
+idle
+menu "Display/Auto"
+answer "{OUT}/kept.clp"
+menu "File/Save As..."
+idle
+answer Yes
+menu "Edit/Delete"
+expect-log "Clear contents of the Clipboard?"
+idle
+clipboard
+expect-log "CLIPBOARD -"
+answer "{OUT}/kept.clp"
+menu "File/Open..."
+idle
+clipboard
+expect-log "CLIPBOARD text|Hello from the Mac"
+quit
+expect-exit
+# expect-file: {OUT}/kept.clp Hello from the Mac

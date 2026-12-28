@@ -1,0 +1,20 @@
+# app: NOTEPAD
+# copy: WINHELP {C}/WINDOWS
+# F1 starts Help with the program's file, "How to Use Help" replaces it in the same window, and Help goes away
+# with the program that called it.
+idle
+key f1
+expect-window "Notepad Help"
+idle
+window "Untitled"
+menu "Help/How to Use Help"
+expect-window "How to Use Help"
+idle
+window "Untitled"
+menu "Help/Search for Help on..."
+expect-window "Search"
+key escape
+idle
+window "Untitled"
+close
+expect-exit

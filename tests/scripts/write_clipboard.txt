@@ -1,0 +1,40 @@
+# app: WRITE
+# Cut, paste, undo, and text with umlauts and the euro sign from the Mac.
+idle 300 8000
+window @active
+type First sentence here. Second one.
+key enter
+type Next line.
+key ctrl+home
+key ctrl+shift+right
+key ctrl+x
+idle
+clipboard
+key ctrl+end
+key ctrl+v
+idle
+key ctrl+home
+key ctrl+shift+end
+key ctrl+c
+idle
+clipboard
+menu "Edit/#1"
+key ctrl+home
+key ctrl+shift+end
+key delete
+set-clipboard Text from the Mac äöü €
+key ctrl+v
+key ctrl+home
+key ctrl+shift+end
+key ctrl+c
+idle
+clipboard
+menu "File/Save As..."
+expect-window "Save As"
+type c:\mac.wri
+key enter
+expect-window MAC.WRI
+kill
+# expect-output: Next line.First
+# expect-output: Text from the Mac äöü €
+# expect-file: {C}/MAC.WRI Text from the Mac

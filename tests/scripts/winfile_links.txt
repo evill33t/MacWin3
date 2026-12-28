@@ -1,0 +1,38 @@
+# app: WINFILE
+# file: {C}/VICTIM/OLD.TXT
+# | old
+# file: {C}/VICTIM/SUB/INSIDE.TXT
+# | inside
+# file: {OUT}/precious/IMPORT.TXT
+# | important
+# file: {OUT}/precious/deeper/DEEP.TXT
+# | deep
+# link: {C}/VICTIM/LINK {OUT}/precious
+# link: {C}/VICTIM/SUB/NEXT {OUT}/precious
+# File Manager deletes a folder by deleting all that is in it, one by one. What a symbolic link leads to is not in it.
+idle
+window "File Manager"
+click 22 44
+idle 800 5000
+menu "File/Delete..."
+idle
+type C:\VICTIM
+key enter
+idle 500 3000
+window @active
+# Yes to All, first for the directories and then for the files
+key alt+a
+idle 800 3000
+window @active
+key alt+a
+idle 800 3000
+window @active
+key alt+a
+idle 800 3000
+windows
+window "File Manager"
+menu "File/Exit"
+expect-exit 5000
+# expect-file: {OUT}/precious/IMPORT.TXT important
+# expect-file: {OUT}/precious/deeper/DEEP.TXT deep
+# reject-file: {C}/VICTIM

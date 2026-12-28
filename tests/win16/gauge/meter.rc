@@ -1,0 +1,17 @@
+#include <windows.h>
+#include "gauge.h"
+Meter DIALOG 20, 20, 180, 100
+STYLE WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "Meter"
+CLASS "MeterDlg"
+FONT 8, "Helv"
+BEGIN
+    CONTROL "", 10, "Gauge", WS_BORDER | WS_TABSTOP, 8, 8, 130, 14
+    CONTROL "", 11, "Gauge", WS_BORDER | GS_VERT, 148, 8, 24, 84
+    LTEXT "", 12, 8, 28, 130, 10
+    LTEXT "", 13, 8, 40, 130, 10
+    EDITTEXT 14, 8, 54, 80, 12, ES_AUTOHSCROLL
+    PUSHBUTTON "&Another", 20, 8, 78, 40, 14
+    PUSHBUTTON "&Run", 21, 52, 78, 40, 14
+    PUSHBUTTON "&Hook", 22, 96, 78, 40, 14
+END

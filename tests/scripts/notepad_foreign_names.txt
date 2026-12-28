@@ -1,0 +1,31 @@
+# app: NOTEPAD {APP}/FIRST.TXT
+# file: {APP}/FIRST.TXT
+# | new document
+# file: {OUT}/docs/Письмо.txt
+# | the precious old letter
+# file: {OUT}/docs/日本.txt
+# | an older one
+# Windows has none of these letters, so the names look the same to a program. Saving under a new name must not touch
+# the documents that are there, and each one must open under its own.
+idle
+answer "{OUT}/docs/Привет.txt"
+menu "File/Save As..."
+idle
+key home
+type "2 "
+answer "{OUT}/docs/新規.txt"
+menu "File/Save As..."
+idle
+answer "{OUT}/docs/Письмо.txt"
+menu "File/Open..."
+idle
+menu "Edit/Select All"
+menu "Edit/Copy"
+clipboard
+expect-log "CLIPBOARD text|the precious old letter"
+close
+expect-exit
+# expect-file: {OUT}/docs/Письмо.txt the precious old letter
+# expect-file: {OUT}/docs/日本.txt an older one
+# expect-file: {OUT}/docs/Привет.txt new document
+# expect-file: {OUT}/docs/新規.txt 2 new document

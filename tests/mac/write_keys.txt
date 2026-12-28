@@ -1,0 +1,35 @@
+# app: WRITE
+# Mac keys in an editor that watches the Ctrl key itself instead of asking whether it is down.
+expect-title Write
+type "First line"
+key enter
+type "Second line"
+key enter
+type "Third line"
+key opt+shift+left
+key cmd+c
+expect-clipboard "line"
+key cmd+shift+left
+key cmd+c
+expect-clipboard "Third line"
+key cmd+up
+key cmd+shift+right
+key cmd+c
+expect-clipboard "First line"
+key cmd+up
+key cmd+shift+down
+key cmd+c
+expect-clipboard "First line\nSecond line\nThird line"
+# Write has no command for this one.
+key cmd+down
+key cmd+a
+key cmd+c
+expect-clipboard "First line\nSecond line\nThird line"
+key cmd+a
+type "new"
+key cmd+a
+key cmd+c
+expect-clipboard "new"
+answer No
+quit
+expect-exit 4000

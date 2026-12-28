@@ -1,0 +1,17 @@
+# app: WRITE
+# copy: PACKAGER/PACKAGER.EXE
+# A file dropped on the document becomes a package with the file's icon.
+idle 300 8000
+window @active
+type Drop here:
+key enter
+move 100 60
+drop {APP}/README.WRI
+wait 2500
+idle 300
+click 60 40
+wait 300
+menu "Edit/Package Object/Edit Package"
+expect-window "Object Packager" 8000
+kill
+# reject-output: MSGBOX

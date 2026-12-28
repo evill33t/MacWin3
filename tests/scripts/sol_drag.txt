@@ -1,0 +1,33 @@
+# app: SOL
+# Outline dragging and a double click to the foundation.
+idle 300 6000
+menu Game/Options...
+idle
+window Options
+key alt+l
+key enter
+idle
+window Solitaire
+clock 1992-04-06 10:00:00
+menu Game/Deal
+idle
+down 540 180
+move 400 185
+move 200 190
+wait 60
+# the card that would take the dropped one is inverted
+pixel 135 160 000000
+up 135 190
+idle
+pixel 135 160 FFFFFF
+click 540 130
+idle
+click 46 50
+idle
+click 46 50
+idle
+pixel 292 14 008000
+click 125 50 double
+idle
+pixel 292 14 FFFFFF
+quit

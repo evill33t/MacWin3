@@ -1,0 +1,11 @@
+#include <windows.h>
+Plasma MENU
+BEGIN
+    POPUP "&Game"
+    BEGIN
+        MENUITEM "&Pause\tP", 10
+        MENUITEM "&Step\tSpace", 11
+        MENUITEM "&Report", 12
+        MENUITEM "Full &Screen\tF", 13
+    END
+END

@@ -1,0 +1,131 @@
+# app: PBRUSH
+# timeout: 90
+# Every shape tool: outline, filling, line widths and both colours; undo; answering "No" ends the program.
+# Coordinates: the picture begins at 79,3 in the window; tools are on its left, colours below it.
+idle 200 8000
+window Paintbrush
+# Red filled box with a blue outline (right button), four pixels wide
+click 264 481
+click 428 481 right
+click 56 244
+click 46 431
+drag 99 23 199 83
+pixel 99 23 0000FF
+pixel 101 25 0000FF
+pixel 102 26 FF0000
+pixel 149 53 FF0000
+pixel 97 53 FFFFFF
+pixel 198 53 0000FF
+pixel 200 53 FFFFFF
+# Outlined box: nothing inside
+click 20 244
+click 46 442
+drag 219 23 319 83
+pixel 219 53 FF0000
+pixel 269 53 FFFFFF
+# Ellipses and rounded boxes leave the corners free
+click 56 332
+click 46 422
+drag 99 103 199 183
+pixel 149 143 FF0000
+pixel 101 105 FFFFFF
+pixel 197 181 FFFFFF
+click 20 332
+drag 219 103 319 183
+pixel 269 143 FFFFFF
+pixel 220 143 FF0000
+click 56 288
+drag 339 23 439 83
+pixel 389 53 FF0000
+pixel 339 23 FFFFFF
+# Shift makes lines level and boxes square
+click 182 505
+click 56 200
+click 46 454
+drag 99 223 279 233 shift
+pixel 229 223 000000
+pixel 229 233 FFFFFF
+click 56 244
+click 46 414
+click 346 481
+drag 339 103 379 183 shift
+pixel 359 123 00FF00
+pixel 378 141 00FF00
+pixel 429 173 FFFFFF
+# A curve is bent twice
+click 264 481
+click 20 200
+click 46 422
+drag 99 303 279 303
+idle
+drag 159 303 159 243
+idle
+drag 229 303 229 363
+idle
+pixel 99 303 FF0000
+pixel 279 303 FF0000
+pixel 139 303 FFFFFF
+# A polygon is closed by a double click
+click 428 481
+click 428 481 right
+click 56 376
+click 46 414
+drag 339 203 439 203
+idle
+click 439 283
+idle
+click 339 283 double
+idle
+pixel 379 243 0000FF
+pixel 349 273 0000FF
+pixel 449 243 FFFFFF
+# The roller fills an area up to its border
+click 223 481
+click 20 156
+click 269 143
+idle
+pixel 269 143 C0C0C0
+pixel 249 123 C0C0C0
+pixel 221 105 FFFFFF
+pixel 329 143 FFFFFF
+menu "Edit/Undo"
+idle
+pixel 269 143 FFFFFF
+# The brush draws with the chosen shape, here a vertical line
+menu "Options/Brush Shapes..."
+expect-window "Brush Shapes" 8000
+window "Brush Shapes"
+click 168 39
+key enter
+expect-no-window "Brush Shapes" 8000
+idle
+window Paintbrush
+click 469 481
+click 56 156
+click 46 485
+click 499 63
+idle
+screenshot {OUT}/brush.png
+pixel 499 63 FF00FF
+pixel 496 63 FFFFFF
+pixel 502 63 FFFFFF
+# The eraser paints with the right colour, the colour eraser replaces one colour by it
+click 305 481 right
+click 56 112
+click 46 469
+drag 99 53 199 53
+# At once, while the program still limits the pointer to the picture: the click belongs to the colour
+click 264 481
+pixel 149 53 FFFF00
+pixel 149 33 FF0000
+pixel 264 447 FFFFFF
+click 20 112
+click 46 506
+drag 119 143 179 143
+pixel 149 143 FFFF00
+pixel 149 105 FF0000
+pixel 149 193 FFFFFF
+screenshot {OUT}/shapes.png
+answer no
+quit
+expect-exit 8000

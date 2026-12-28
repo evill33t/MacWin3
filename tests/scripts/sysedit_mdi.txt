@@ -1,0 +1,35 @@
+# app: SYSEDIT
+# file: {C}/AUTOEXEC.BAT
+# | REM one
+# | REM two
+# file: {C}/CONFIG.SYS
+# | FILES=30
+# file: {C}/WINDOWS/WIN.INI
+# | [windows]
+# file: {C}/WINDOWS/SYSTEM.INI
+# | [boot]
+# Four documents in one frame: choosing and maximising them, saving with a backup, the question at the end.
+idle
+menu "Window/Tile"
+idle
+menu "Window/Cascade"
+idle
+menu "Window/1 C:"
+idle
+menu "Edit/Select All"
+menu "Edit/Copy"
+menu "Window/4 C:"
+idle
+menu "Edit/Paste"
+menu "File/Save"
+idle
+type "REM typed "
+answer Cancel
+quit
+expect-log "MSGBOX"
+expect-window "System Configuration Editor"
+answer No
+quit
+expect-exit
+# expect-file: {C}/AUTOEXEC.BAT [boot]
+# expect-file: {C}/AUTOEXEC.SYD REM one

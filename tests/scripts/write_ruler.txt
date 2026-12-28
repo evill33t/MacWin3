@@ -1,0 +1,36 @@
+# app: WRITE
+# file: {C}/WINDOWS/WIN.INI
+# | [intl]
+# | iMeasure=0
+# | sDecimal=.
+# The ruler's buttons set alignment, spacing and tab stops; a stop dragged off the ruler is gone.
+idle 300 8000
+window @active
+type Second	tabbed	text here
+menu "Document/Ruler On"
+idle
+click 443 9
+idle
+screenshot a.png window
+click 270 9
+click 250 38
+idle
+screenshot b.png window
+key ctrl+home
+key ctrl+shift+end
+menu "Document/Tabs..."
+expect-window "Tabs"
+key ctrl+c
+clipboard
+key esc
+expect-no-window "Tabs"
+set-clipboard "no stop"
+drag 250 38 250 120
+idle
+menu "Document/Tabs..."
+expect-window "Tabs"
+key ctrl+c
+clipboard
+kill
+# expect-output: 6.12 cm
+# expect-output: CLIPBOARD text|no stop

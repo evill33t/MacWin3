@@ -1,0 +1,50 @@
+# app: WRITE
+# Word for DOS and plain text: the type list decides the format, and opening asks about the conversion.
+idle 300 8000
+window @active
+type Some words to convert
+key enter
+menu "File/Save As..."
+expect-window "Save As"
+type c:\one
+key alt+t
+key down
+key enter
+expect-window "Write - ONE.DOC"
+menu "File/Save As..."
+expect-window "Save As"
+type c:\two.txt
+key alt+t
+key home
+key down 3
+key enter
+expect-window "Write - TWO.TXT"
+menu "File/New"
+expect-window "(Untitled)"
+menu "File/Open..."
+expect-window "Open"
+type c:\one.doc
+key enter
+wait 600
+windows
+key alt+n
+expect-window "Write - ONE.DOC"
+menu "File/New"
+expect-window "(Untitled)"
+menu "File/Open..."
+expect-window "Open"
+type c:\two.txt
+key enter
+wait 600
+key alt+n
+expect-window "Write - TWO.TXT"
+key ctrl+home
+key ctrl+shift+end
+key ctrl+c
+idle
+clipboard
+kill
+# expect-output: active dialog "Write"
+# expect-output: Some words to convert
+# expect-file: {C}/TWO.TXT Some words to convert
+# expect-file: {C}/ONE.DOC Some words to convert

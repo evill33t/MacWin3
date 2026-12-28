@@ -1,0 +1,15 @@
+# app: NOTEPAD {APP}/LETTER.TXT
+# file: {APP}/LETTER.TXT
+# | First line
+# | Second line
+# expect-file: {APP}/LETTER.TXT Hello First line
+# A file given on the command line opens, typing goes to the caret, Save writes it back.
+idle
+expect-window LETTER
+type "Hello "
+idle
+menu "File/Save"
+idle
+expect-window LETTER
+quit
+expect-exit

@@ -1,0 +1,102 @@
+# app: NOTEPAD {APP}/LINES.TXT
+# file: {APP}/LINES.TXT
+# | Row00 alpha beta gamma
+# | Row01 alpha beta gamma
+# | Row02 alpha beta gamma
+# | Row03 alpha beta gamma
+# | Row04 alpha beta gamma
+# | Row05 alpha beta gamma
+# | Row06 alpha beta gamma
+# | Row07 alpha beta gamma
+# | Row08 alpha beta gamma
+# | Row09 alpha beta gamma
+# | Row10 alpha beta gamma
+# | Row11 alpha beta gamma
+# | Row12 alpha beta gamma
+# | Row13 alpha beta gamma
+# | Row14 alpha beta gamma
+# | Row15 alpha beta gamma
+# | Row16 alpha beta gamma
+# | Row17 alpha beta gamma
+# | Row18 alpha beta gamma
+# | Row19 alpha beta gamma
+# | Row20 alpha beta gamma
+# | Row21 alpha beta gamma
+# | Row22 alpha beta gamma
+# | Row23 alpha beta gamma
+# | Row24 alpha beta gamma
+# | Row25 alpha beta gamma
+# | Row26 alpha beta gamma
+# | Row27 alpha beta gamma
+# | Row28 alpha beta gamma
+# | Row29 alpha beta gamma
+# | Row30 alpha beta gamma
+# | Row31 alpha beta gamma
+# | Row32 alpha beta gamma
+# | Row33 alpha beta gamma
+# | Row34 alpha beta gamma
+# | Row35 alpha beta gamma
+# | Row36 alpha beta gamma
+# | Row37 alpha beta gamma
+# | Row38 alpha beta gamma
+# | Row39 alpha beta gamma
+# | Row40 alpha beta gamma
+# | Row41 alpha beta gamma
+# | Row42 alpha beta gamma
+# | Row43 alpha beta gamma
+# | Row44 alpha beta gamma
+# | Row45 alpha beta gamma
+# | Row46 alpha beta gamma
+# | Row47 alpha beta gamma
+# | Row48 alpha beta gamma
+# | Row49 alpha beta gamma
+# | Row50 alpha beta gamma
+# | Row51 alpha beta gamma
+# | Row52 alpha beta gamma
+# | Row53 alpha beta gamma
+# | Row54 alpha beta gamma
+# | Row55 alpha beta gamma
+# | Row56 alpha beta gamma
+# | Row57 alpha beta gamma
+# | Row58 alpha beta gamma
+# | Row59 alpha beta gamma
+# | Row60 alpha beta gamma
+# | Row61 alpha beta gamma
+# | Row62 alpha beta gamma
+# | Row63 alpha beta gamma
+# | Row64 alpha beta gamma
+# | Row65 alpha beta gamma
+# | Row66 alpha beta gamma
+# | Row67 alpha beta gamma
+# | Row68 alpha beta gamma
+# | Row69 alpha beta gamma
+# | Row70 alpha beta gamma
+# | Row71 alpha beta gamma
+# | Row72 alpha beta gamma
+# | Row73 alpha beta gamma
+# | Row74 alpha beta gamma
+# | Row75 alpha beta gamma
+# | Row76 alpha beta gamma
+# | Row77 alpha beta gamma
+# | Row78 alpha beta gamma
+# | Row79 alpha beta gamma
+# Selecting with the mouse: double click takes a word, shift click extends, a drag beyond the edge scrolls.
+idle
+window Notepad
+click 70 8 double
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|alpha"
+click 9 8
+click 9 40 shift
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|Row00 alpha beta gamma\\nRow01 alpha beta gamma\\n"
+down 9 8
+move 60 300
+move 60 620
+wait 1200
+up 60 620
+key ctrl+c
+clipboard
+expect-log "Row45 alpha"

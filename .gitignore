@@ -1,0 +1,4 @@
+# Third-party binaries and build trees used only for local testing. Never commit or ship these.
+/local/
+/build/
+.DS_Store

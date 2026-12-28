@@ -1,0 +1,128 @@
+# app: NOTEPAD {APP}/LINES.TXT
+# file: {APP}/LINES.TXT
+# | MMMMMMMMMM
+# | MMMMMMMMMM
+# | MMMMMMMMMM
+# | MMMMMMMMMM
+# | MMMMMMMMMM
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# |
+# The wheel scrolls at once. No mouse move or key may follow before the check: those used to bring the late scrolling.
+idle
+window Notepad
+wheel -10 200 200
+idle
+pixel 12 25 FFFFFF
+pixel 13 25 FFFFFF
+pixel 14 25 FFFFFF
+pixel 15 25 FFFFFF
+pixel 16 25 FFFFFF
+pixel 17 25 FFFFFF
+pixel 18 25 FFFFFF
+pixel 19 25 FFFFFF
+wheel 10 200 200
+idle
+key ctrl+a
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|MMMMMMMMMM"
+quit
+expect-exit

@@ -1,0 +1,24 @@
+# app: WATT/WATTDRVR.EXE
+# exit: any
+# expect-output: Script compiled successfully
+# expect-file: {APP}/S1.WTD next i%
+idle
+window "Test Driver"
+type "print \"Hello\""
+key enter
+type "a% = 5"
+key enter
+type "for i% = 1 to 3"
+key enter
+type "print i% * a%"
+key enter
+type "next i%"
+key enter
+answer "{APP}/S1.WTD"
+menu "File/Save"
+idle
+menu "Run/Syntax Check"
+idle
+menu "Run/Start"
+idle
+screenshot watt.png

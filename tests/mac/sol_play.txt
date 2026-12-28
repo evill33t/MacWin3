@@ -1,0 +1,25 @@
+# app: SOL
+# Dragging a card with the mouse captured, double click, a tall window with bitmaps, menu commands with check marks
+expect-title Solitaire
+idle
+shot start
+menu "Game/Deck..."
+expect-title "Select Card Back"
+shot deck
+key enter
+expect-windows 1
+down 40 60
+up 40 60
+shot dealt
+drag 120 60 500 330
+key cmd+z
+menu "Game/Options..."
+expect-title Options
+shot options
+key esc
+live 700 520 20
+stats-reset
+wait 1500
+stats 4
+quit
+expect-exit 4000

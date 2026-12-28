@@ -1,0 +1,18 @@
+# app: WRITE
+# expect-file: {C}/ORDER.WRI down to the very last word
+# reject-output: "" id=1152 "word
+# A menu command waits behind the keys typed before it, also when the program is still busy with those: the whole
+# text ends up in the document, not in the dialog.
+idle 300 8000
+window @active
+type A line that takes the program a while, because it wraps and is laid out again after each letter of it, down to the very last word
+menu "File/Save As..."
+expect-window "Save As"
+type c:\order
+key enter
+expect-window "Write - ORDER.WRI"
+menu "Document/Ruler On"
+idle
+tree
+kill
+# expect-output: MSWRITE_RULER

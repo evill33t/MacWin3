@@ -1,0 +1,39 @@
+# app: CALENDAR
+# Appointments, a mark and the day settings survive saving and reading; removing the day asks for the range.
+idle 300 8000
+window @active
+type Breakfast
+key down
+type Office
+menu "Alarm/Set"
+menu "Options/Day Settings..."
+expect-window "Day Settings"
+window "Day Settings"
+click 107 21
+idle
+window "Day Settings"
+key enter
+expect-no-window "Day Settings"
+window "Calendar"
+answer {C}/X.CAL
+menu "File/Save As..."
+expect-window "Calendar - X.CAL"
+menu "File/New"
+expect-window "(Untitled)"
+answer {C}/X.CAL
+menu "File/Open..."
+expect-window "Calendar - X.CAL"
+menu "Options/Day Settings..."
+expect-window "Day Settings"
+tree
+key esc
+menu "Edit/Remove..."
+expect-window "Remove"
+key enter
+idle
+answer no
+menu "File/New"
+expect-log "changed"
+kill
+# expect-file: {C}/X.CAL Breakfast
+# expect-file: {C}/X.CAL Office

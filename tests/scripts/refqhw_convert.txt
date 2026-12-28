@@ -1,0 +1,14 @@
+# app: REFQHW
+# copy: BMPREFW/MSTAGW.DLL
+# exit: any
+# expect-file: {APP}/A.QHF
+# file: {APP}/A.REF
+# | .topic First
+# | :p.Some text here
+idle
+window "Convert to"
+click 100 68
+type "a.ref"
+idle
+click 40 338
+expect-window "Processing a.ref"

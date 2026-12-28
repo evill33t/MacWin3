@@ -1,0 +1,6 @@
+# app: CONFORM
+# timeout: 60
+# expect-file: {APP}/CONFORM.TXT , 0 failed
+# The program checks documented Windows behaviour from the inside, writes PASS and FAIL lines to CONFORM.TXT
+# and returns 0 when nothing failed. Source: tests/win16/conform, built by tests/win16/build.sh.
+expect-exit 50000

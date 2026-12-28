@@ -1,0 +1,69 @@
+# app: PROGMAN
+# copy: NOTEPAD/NOTEPAD.EXE {C}/WINDOWS
+# copy: RECORDER {C}/WINDOWS
+# timeout: 50
+# Records keys typed into Notepad through the journal hooks, stops with Ctrl+Break, plays the macro back with its
+# shortcut key, saves it and runs it again from the file. Three times the text in the end.
+idle
+menu "File/Run..."
+type notepad.exe
+key enter
+expect-window "Notepad"
+idle
+window "Program Manager"
+menu "File/Run..."
+type recorder.exe
+key enter
+expect-window "Recorder"
+idle
+window Recorder
+menu "Macro/Record..."
+expect-window "Record Macro"
+type "Hello macro"
+key tab
+type "q"
+key enter
+idle
+window Notepad
+click 730 300
+idle
+type "Hello from the recorder"
+key enter
+key ctrl+break
+expect-window "Recorder"
+idle
+key up
+key enter
+idle
+screenshot recorded.png
+window Notepad
+click 100 200
+idle
+key ctrl+q
+idle
+restore
+idle
+window Recorder
+menu "File/Save As..."
+idle
+type "test.rec"
+key enter
+idle
+menu "File/New"
+idle
+menu "File/Open..."
+idle
+type "test.rec"
+key enter
+idle
+window Notepad
+click 100 200
+idle
+key ctrl+q
+idle
+menu "Edit/Select All"
+menu "Edit/Copy"
+clipboard
+kill
+# expect-output: Hello from the recorder\nHello from the recorder\nHello from the recorder\n
+# expect-file: {C}/WINDOWS/TEST.REC Hello macro

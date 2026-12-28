@@ -1,0 +1,35 @@
+# app: NOTEPAD
+# Context menu, minimising and zooming
+expect-title Notepad
+type "context menu"
+popup Select All
+click 60 60 right
+key cmd+c
+expect-clipboard "context menu"
+minimize
+restore
+expect-key Notepad
+key cmd+a
+type "back"
+key cmd+a
+key cmd+c
+expect-clipboard "back"
+minimize
+wait 300
+restore key-first
+key cmd+a
+type "again"
+key cmd+a
+key cmd+c
+expect-clipboard "again"
+resize 500 300
+expect-frame 60 57 500 332
+zoom
+idle
+shot zoomed
+zoom
+idle
+expect-frame 60 57 500 332
+answer No
+quit
+expect-exit 4000

@@ -1,0 +1,22 @@
+# app: PRINTMAN
+# The printer has a name and a port, which Print Manager asks GDI for; its queue can be paused and resumed.
+idle
+expect-window "Print Manager"
+window "Print Manager"
+screenshot idle.png window
+click 30 12
+idle
+tree
+screenshot paused.png window
+click 95 12
+idle
+tree
+menu "Options/High Priority"
+menu "Options/Alert Always"
+menu "Help/About Print Manager..."
+expect-window "About"
+key enter
+idle
+# expect-output: The Mac Printer on PDF: (Local) is Paused
+# expect-output: The Mac Printer on PDF: (Local) is Idle
+# reject-output: unimplemented GDI

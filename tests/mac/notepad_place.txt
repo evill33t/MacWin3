@@ -1,0 +1,13 @@
+# app: NOTEPAD
+# Windows come back where the user left them; a second one does not hide the first
+expect-title Notepad
+moveto 300 200
+resize 640 400
+idle
+quit
+expect-exit 4000
+# restart
+expect-title Notepad
+expect-frame 300 200 640 432
+quit
+expect-exit 4000

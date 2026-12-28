@@ -1,0 +1,9 @@
+# app: NOTEPAD
+# Costs of a program that does nothing, and memory
+expect-title Notepad
+idle 200
+stats-reset
+wait 2000
+stats 1.5
+quit
+expect-exit 4000

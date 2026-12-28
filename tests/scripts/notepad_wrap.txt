@@ -1,0 +1,23 @@
+# app: NOTEPAD {APP}/WRAP.TXT
+# file: {APP}/WRAP.TXT
+# | word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word stop
+# | last
+# Word wrap changes what End means on the screen, but never what gets saved.
+idle
+window Notepad
+menu "Edit/Word Wrap"
+key ctrl+home
+key shift+end
+key ctrl+c
+clipboard
+# reject-output: stop
+resize 420 400
+key ctrl+home
+key down
+type X
+menu "Edit/Word Wrap"
+menu "File/Save"
+quit
+expect-exit
+# expect-file: {APP}/WRAP.TXT word word Xword word word word
+# expect-file: {APP}/WRAP.TXT word stop

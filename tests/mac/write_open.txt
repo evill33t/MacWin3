@@ -1,0 +1,13 @@
+# app: WRITE
+# file: {OUT}/LETTER.TXT Dear reader\n
+# A text document from the Finder goes to a second Write, which converts it; then both quit.
+expect-title "Write - (Untitled)"
+wait 300
+open {OUT}/LETTER.TXT
+expect-key Write
+wait 500
+key enter
+expect-title "Write - LETTER.TXT"
+idle
+quit
+expect-exit 4000

@@ -1,0 +1,28 @@
+# app: PROGMAN
+# copy: T_TASKS/TASKS.EXE {C}/WINDOWS
+# copy: NOTEPAD/NOTEPAD.EXE {C}/WINDOWS
+# copy: CALC/CALC.EXE {C}/WINDOWS
+# copy: CLOCK/CLOCK.EXE {C}/WINDOWS
+# What an installation program does: it creates a group with items through DDE, replaces and deletes one, reads the
+# lists of groups and items and removes the group again.
+idle
+menu "File/Run..."
+type tasks.exe
+key enter
+expect-window "Tasks"
+idle
+window "Tasks"
+menu "Test/Make Group"
+idle 400 8000
+menu "Test/List Group"
+idle 400 8000
+window "Program Manager"
+screenshot group.png window
+window "Tasks"
+menu "Test/Delete Group"
+idle 400 8000
+kill
+# expect-file: {C}/WINDOWS/TASKS.LOG "Our Calculator","CALC.EXE",,C:\WINDOWS\CALC.EXE
+# expect-file: {C}/WINDOWS/TASKS.LOG done 104, 0 bad
+# expect-file: {C}/WINDOWS/TASKS.LOG done 105, 0 bad
+# expect-file: {C}/WINDOWS/TASKS.LOG done 107, 0 bad

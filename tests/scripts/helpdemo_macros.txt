@@ -1,0 +1,16 @@
+# app: WINHELP {APP}/TF4.HLP
+# copy: HELPDEMO
+# A help file with menus and buttons of its own; its macro calls MessageBox in USER through RegisterRoutine;
+# WinHelp wants to see the file USER.EXE before it loads the library.
+idle
+expect-window "TF4 (macro tests)"
+window @screen
+click 497 261
+idle
+click 471 133
+expect-log "MSGBOX Weird Dialog|Text right here man..."
+idle
+# COMMDLG.DLL is found in the same way, so this is the standard dialog.
+answer "{APP}/TF4A.HLP"
+menu "File/Open..."
+expect-window "TF4A (Macro Support File)"

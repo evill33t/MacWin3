@@ -1,0 +1,12 @@
+# app: T_PLASMA/PLASMA.EXE
+# env: MACWIN3_LOG=debug
+# expect-output: plasma: frames ok
+# A PeekMessage game loop with palette animation and sprites, then full screen and back.
+wait 1500
+menu "Game/Report"
+key f
+wait 700
+key f
+wait 300
+expect-window Plasma
+screenshot plasma.png

@@ -1,0 +1,66 @@
+# app: NOTEPAD {APP}/TEXT.TXT
+# copy: PBRUSH/PBRUSH.EXE
+# file: {APP}/TEXT.TXT
+# | 0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789
+# Files above 64K are refused, and so is a paste that does not fit; the text stays and can still be edited.
+# (That there is only one message for one paste is checked in tests/controls_test.mm.)
+idle
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+menu "Edit/Paste"
+idle
+menu "Edit/Select All"
+menu "Edit/Copy"
+key ctrl+end
+log ---PASTE
+menu "Edit/Paste"
+expect-log "MSGBOX Notepad|Not enough memory"
+log ---DONE
+type end
+menu "File/Save"
+key ctrl+z
+idle
+# Undo took back the typed word. Notepad itself drops its text when a file is too large.
+answer No
+menu "File/New"
+answer "{APP}/PBRUSH.EXE"
+menu "File/Open..."
+expect-log "too large for Notepad"
+expect-window Untitled
+quit
+expect-exit
+# expect-file: {APP}/TEXT.TXT 0123456789
+# expect-file: {APP}/TEXT.TXT end

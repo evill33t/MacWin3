@@ -1,0 +1,28 @@
+# app: SHED
+# copy: ./files/PICTURE.BMP
+# expect-file: {APP}/OUT.SHG
+# A typed name opens the picture (DlgDirList leaves names without wildcards alone, and the MDI child gets its
+# creation data), two hotspots are drawn and saved.
+idle
+menu "File/Open..."
+expect-window "File Open"
+type PICTURE.BMP
+key enter
+idle
+window "Hotspot Editor"
+pixel 60 80 0000FF
+drag 25 60 120 125
+idle
+pixel 60 80 FFFF00
+menu "Edit/Attributes..."
+expect-window Attributes
+key escape
+expect-no-window Attributes
+drag 160 100 270 200
+idle
+screenshot shed.png
+menu "File/Save As..."
+idle
+type OUT.SHG
+key enter
+idle

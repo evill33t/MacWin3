@@ -1,0 +1,88 @@
+# app: CONTROL
+# options: --scale 1
+# timeout: 60
+# Opens every applet and uses it. The date and time are changed as well: the program's own clock goes on from the
+# set time only in the dialog, and nothing on the Mac changes.
+clock 1993-04-06 14:05:30
+idle
+window "Control Panel"
+menu "Settings/Fonts..."
+expect-window "Fonts"
+idle
+window "Fonts"
+key home
+idle
+screenshot fonts.png window
+# the sample line is drawn in the chosen font
+pixel 49 150 272727
+click 370 115
+expect-window "TrueType"
+idle
+key escape
+idle
+window "Fonts"
+key escape
+idle
+window "Control Panel"
+menu "Settings/Ports..."
+expect-window "Ports"
+idle
+window "Ports"
+click 205 57
+expect-window "Settings for COM1:"
+idle
+key escape
+idle
+key escape
+idle
+window "Control Panel"
+menu "Settings/Mouse..."
+expect-window "Mouse"
+idle
+key enter
+expect-no-window "Mouse"
+idle
+window "Control Panel"
+menu "Settings/Keyboard..."
+expect-window "Keyboard"
+idle
+key enter
+expect-no-window "Keyboard"
+idle
+window "Control Panel"
+menu "Settings/Printers..."
+expect-window "Printers"
+idle
+screenshot printers.png
+key escape
+idle
+window "Control Panel"
+menu "Settings/Date\/Time..."
+expect-window "Date & Time"
+idle
+window "Date & Time"
+type 12
+key tab
+type 11
+key tab
+type 1994
+screenshot date.png window
+key enter
+expect-no-window "Date & Time"
+idle
+window "Control Panel"
+menu "Settings/Drivers..."
+expect-window "Drivers"
+idle
+key escape
+idle
+window "Control Panel"
+menu "Settings/Sound..."
+expect-window "Sound"
+idle
+screenshot sound.png
+key escape
+idle
+quit
+expect-exit 5000
+# expect-file: {C}/WINDOWS/WIN.INI DoubleClickSpeed=

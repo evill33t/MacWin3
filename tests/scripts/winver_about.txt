@@ -1,0 +1,10 @@
+# app: WINVER
+# exit: any
+# The version box is ShellAbout's: program, Windows version and mode.
+idle
+windows
+tree
+screenshot winver.png
+key enter
+expect-exit 5000
+# expect-output: 3.1

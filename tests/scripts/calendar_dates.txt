@@ -1,0 +1,51 @@
+# app: CALENDAR
+# file: {C}/WINDOWS/WIN.INI
+# | [intl]
+# | sShortDate=d.M.yy
+# | iDate=1
+# | sDate=.
+# | iTime=1
+# | sTime=:
+# The arrows beside the date are scroll bars without a range. Dates with two digits mean this century up to 79, so
+# that the date the print dialog proposes is accepted.
+idle 300 8000
+window @active
+clock 2027-03-04 14:20
+wait 2500
+menu "Show/Today"
+idle
+type Seven o'clock
+click 128 27
+click 128 27
+click 111 27
+idle
+menu "File/Print..."
+expect-window "Print"
+key ctrl+c
+clipboard
+key enter
+expect-no-window "Print"
+idle
+menu "Show/Date..."
+expect-window "Show Date"
+type 9.5.92
+key enter
+idle
+menu "File/Print..."
+expect-window "Print"
+key ctrl+c
+clipboard
+key esc
+menu "Show/Date..."
+expect-window "Show Date"
+type 4.3.27
+key enter
+idle
+menu "File/Print..."
+expect-window "Print"
+key enter
+expect-log "PRINT Calendar"
+kill
+# expect-output: CLIPBOARD text|5.3.27
+# expect-output: CLIPBOARD text|9.5.92
+# reject-output: valid

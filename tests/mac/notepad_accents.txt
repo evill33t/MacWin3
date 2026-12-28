@@ -1,0 +1,15 @@
+# app: NOTEPAD
+# Accent keys: the letter arrives once, composed, and nothing before it.
+expect-title Notepad
+type "caf"
+dead ´ é
+type " "
+dead ¨ ü
+key cmd+a
+key cmd+c
+expect-clipboard "café ü"
+key cmd+a
+key opt+backspace
+answer No
+quit
+expect-exit 4000

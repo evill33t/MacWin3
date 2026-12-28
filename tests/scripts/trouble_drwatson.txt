@@ -1,0 +1,11 @@
+# app: T_TROUBLE/TROUBLE.EXE @DRWATSON.EXE
+# copy: DRWATSON
+# exit: any
+# expect-file: {C}/WINDOWS/drwatson.log TROUBLE
+# expect-output: Ignore
+# Dr. Watson registers with TOOLHELP and writes its log for a fault of another program.
+idle
+window Trouble
+menu "Break/General Protection Fault"
+idle 500
+tree

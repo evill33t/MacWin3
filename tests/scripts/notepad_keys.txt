@@ -1,0 +1,46 @@
+# app: NOTEPAD {APP}/TEXT.TXT
+# file: {APP}/TEXT.TXT
+# | alpha beta gamma
+# | second line
+# | third line
+# Caret and selection keys, clipboard in both directions, undo and redo. Every check copies the selection.
+idle
+key ctrl+right
+key ctrl+shift+right
+key ctrl+c
+clipboard
+expect-log "CLIPBOARD text|beta "
+key home
+key shift+down
+key ctrl+x
+clipboard
+expect-log "CLIPBOARD text|alpha beta gamma\\n"
+key ctrl+end
+key ctrl+v
+key ctrl+v
+key ctrl+z
+key ctrl+a
+key ctrl+c
+clipboard
+expect-log "text|second line\\nthird line\\nalpha beta gamma\\n"
+key ctrl+home
+key end
+key shift+home
+key shift+delete
+key delete
+type "typed "
+key shift+insert
+set-clipboard "from the Mac"
+key ctrl+end
+menu "Edit/Paste"
+menu "Edit/Select All"
+menu "Edit/Copy"
+clipboard
+expect-log "text|typed second linethird line\\nalpha beta gamma\\nfrom the Mac"
+menu "Edit/Delete"
+key ctrl+z
+answer Yes
+quit
+expect-exit
+# expect-file: {APP}/TEXT.TXT typed second linethird line
+# expect-file: {APP}/TEXT.TXT from the Mac

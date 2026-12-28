@@ -1,0 +1,36 @@
+# app: SOUNDREC
+# exit: 1
+# Effects, inserting and mixing change the length in a predictable way: 27760 samples at double speed are 13880; DING
+# goes to the end, CHORD (24938 samples) is mixed in from the same position, so that 38818 remain.
+idle
+answer "{APP}/TADA.WAV"
+menu "File/Open..."
+expect-window "Sound Recorder - TADA.WAV"
+key end
+idle
+menu "Effects/Increase Volume (by 25%)"
+menu "Effects/Reverse"
+menu "Effects/Add Echo"
+menu "Effects/Increase Speed (by 100%)"
+idle
+answer "{APP}/DING.WAV"
+menu "Edit/Insert File..."
+expect-log "FILEDLG open|Insert File"
+idle
+answer "{APP}/CHORD.WAV"
+menu "Edit/Mix with File..."
+expect-log "FILEDLG open|Mix With File"
+idle
+screenshot mixed.png window
+answer "{OUT}/NEW.WAV"
+menu "File/Save As..."
+expect-window "Sound Recorder - NEW.WAV"
+idle
+menu "Edit/Delete After Current Position"
+expect-log "MSGBOX Sound Recorder|All data after the position"
+idle
+menu "File/Revert..."
+expect-log "MSGBOX Sound Recorder|Do you want to lose all changes"
+idle
+tree
+# expect-output: Length:

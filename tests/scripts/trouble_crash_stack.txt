@@ -1,0 +1,6 @@
+# app: T_TROUBLE/TROUBLE.EXE
+# exit: 4
+# expect-output: ! fault    TROUBLE:
+idle
+menu "Break/Stack Overflow"
+idle 500

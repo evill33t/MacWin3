@@ -1,0 +1,16 @@
+# app: SCRNSAVE/SSSTARS.SCR /c
+# exit: any
+# expect-file: {C}/WINDOWS/CONTROL.INI PWProtected=1
+# expect-file: {C}/WINDOWS/CONTROL.INI Density=25
+idle 300 6000
+window "Starfield Simulation Setup"
+key alt+p
+idle
+key alt+s
+expect-window "Change Password"
+window "Change Password"
+key escape
+expect-no-window "Change Password"
+window "Starfield Simulation Setup"
+key enter
+expect-exit 6000

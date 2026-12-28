@@ -1,0 +1,24 @@
+# app: T_TASKS/TASKS.EXE
+# exit: 4
+# One instance crashes and another calls FatalAppExit while they hold the clipboard, the mouse, a timer and a DC.
+# Only they end; what they held is free again and the other two go on working.
+idle
+window "Tasks"
+menu "Test/Start"
+idle
+menu "Test/Crash"
+idle 400 8000
+window "Tasks"
+menu "Test/Leave"
+idle 400 8000
+windows
+expect-window "Tasks partner" 100
+expect-no-window "Tasks crash" 100
+expect-no-window "Tasks leave" 100
+menu "Test/Send"
+idle
+kill
+# expect-output: ! fault    TASKS:
+# expect-output: Leaving without a word.
+# expect-file: {C}/WINDOWS/TASKS.LOG done 102, 0 bad
+# expect-file: {C}/WINDOWS/TASKS.LOG done 103, 0 bad

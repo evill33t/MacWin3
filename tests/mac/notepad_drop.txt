@@ -1,0 +1,22 @@
+# app: NOTEPAD {APP}/FIRST.TXT
+# file: {APP}/FIRST.TXT First file\nwith two lines
+# file: {OUT}/second.txt Second file
+# file: {OUT}/AnotherLongName.txt Third file
+# A document on the command line, files opened from the Finder and the behaviour of Notepad towards dropped files
+expect-title FIRST.TXT
+windows
+open {OUT}/second.txt
+expect-title second.txt
+windows
+drop 100 100 {OUT}/second.txt
+drop 100 100 {OUT}/AnotherLongName.txt
+expect-title AnotherLongName.txt
+drag 5 8 200 8
+shot dragged
+minimize
+app inactive
+app active
+restore
+expect-key Notepad
+key cmd+q
+expect-exit 4000

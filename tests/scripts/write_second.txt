@@ -1,0 +1,24 @@
+# app: WRITE
+# file: {OUT}/A.TXT
+# | Dear reader
+#
+# file: {OUT}/B.TXT
+# | Another one
+#
+# The Finder opens a text document while Write runs: a second Write converts it. Quit while a third one asks ends all.
+expect-window "Write - (Untitled)"
+idle
+open {OUT}/A.TXT
+expect-window "Write"
+idle
+key enter
+expect-window "Write - A.TXT"
+idle
+open {OUT}/B.TXT
+expect-window "Write"
+idle
+answer No
+windows
+quit
+# expect-output: 3 hwnd=
+# reject-output: did not quit in time

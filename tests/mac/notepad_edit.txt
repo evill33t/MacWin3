@@ -1,0 +1,34 @@
+# app: NOTEPAD
+# Typing, shortcuts, menus, clipboard, key repeat and the save question, all through real key events.
+expect-title "Notepad - (Untitled)"
+expect-key Notepad
+idle
+type "Hello Mac, 100% [ok] {x} ß é"
+key enter
+type "Second line"
+shot typed
+expect-item "Edit/Undo" enabled cmd-Z
+expect-item "Edit/Copy" disabled cmd-C
+key cmd+a
+expect-item "Edit/Copy" enabled
+expect-item "Edit/Cut" enabled cmd-X
+shot selected
+key cmd+c
+expect-clipboard "Hello Mac, 100% [ok] {x} ß é\nSecond line"
+clipboard
+key end
+key enter
+key x 5
+key shift+left 2
+shot repeated
+key cmd+z
+menu "Edit/Word Wrap"
+expect-item "Edit/Word Wrap" checked
+answer Cancel
+quit
+expect-alert "has changed"
+wait 200
+expect-title Notepad
+answer No
+quit
+expect-exit 4000

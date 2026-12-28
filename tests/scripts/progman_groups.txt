@@ -1,0 +1,70 @@
+# app: PROGMAN
+# copy: NOTEPAD/NOTEPAD.EXE {C}/WINDOWS
+# copy: CALC/CALC.EXE {C}/WINDOWS
+# Groups and items made by hand, with a shortcut key. The key starts the program from Program Manager, and later
+# brings its window to the front from any other program. Leaving Windows saves everything.
+idle
+menu "File/New..."
+idle
+key up
+key enter
+idle
+type Office
+key enter
+idle
+menu "File/New..."
+idle
+key enter
+idle
+type Adding Machine
+key tab
+type C:\WINDOWS\CALC.EXE
+key tab 2
+key ctrl+alt+k
+key enter
+idle
+menu "File/New..."
+idle
+key enter
+idle
+type Notes
+key tab
+type C:\WINDOWS\NOTEPAD.EXE
+key enter
+idle
+screenshot office.png window
+# the new item is selected
+key enter
+expect-window "Notepad"
+idle
+window "Program Manager"
+click 10 500
+idle
+key ctrl+alt+k
+expect-window "Calculator"
+idle
+window "Calculator"
+minimize
+window "Notepad"
+click 100 100
+idle
+key ctrl+alt+k
+idle
+windows
+window "Calculator"
+key alt+f4
+expect-no-window "Calculator"
+window "Notepad"
+menu "File/Exit"
+expect-no-window "Notepad"
+idle
+window "Program Manager"
+menu "Options/Save Settings on Exit"
+menu "File/Exit Windows..."
+idle
+key enter
+expect-exit 5000
+# expect-output: active dialog "Calculator"
+# expect-file: {C}/WINDOWS/PROGMAN.INI Group1=C:\WINDOWS\OFFICE.GRP
+# expect-file: {C}/WINDOWS/OFFICE.GRP Adding Machine
+# expect-file: {C}/WINDOWS/OFFICE.GRP NOTEPAD.EXE

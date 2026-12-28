@@ -1,0 +1,52 @@
+# app: TERMINAL
+# timeout: 60
+# The settings dialogs without a serial port: the program asks for one at its first start, finds none and works on.
+# Settings are kept in a file; the function key labels show up in the window.
+idle
+windows
+key enter
+idle
+window Terminal
+menu "Settings/Phone Number..."
+expect-window "Phone Number"
+type "555-1234"
+key enter
+expect-no-window "Phone Number"
+menu "Settings/Terminal Emulation..."
+expect-window "Terminal Emulation"
+key escape
+menu "Settings/Terminal Preferences..."
+expect-window "Terminal Preferences"
+key escape
+menu "Settings/Text Transfers..."
+expect-window "Text Transfers"
+key escape
+menu "Settings/Binary Transfers..."
+expect-window "Binary Transfers"
+key escape
+menu "Settings/Modem Commands..."
+expect-window "Modem Commands"
+key escape
+menu "Settings/Communications..."
+expect-window "Communications"
+key escape
+idle
+menu "Settings/Function Keys..."
+expect-window "Function Keys"
+type "Greet"
+key tab
+type "hello^M"
+key enter
+expect-no-window "Function Keys"
+menu "Settings/Show Function Keys"
+idle
+tree
+screenshot keys.png
+menu "File/Save As..."
+expect-window "File Save As"
+type "mine.trm"
+key enter
+expect-window "Terminal - MINE.TRM"
+# expect-output: BUTTON id=10 "Greet"
+# expect-file: {APP}/MINE.TRM 555-1234
+# expect-file: {APP}/MINE.TRM hello^M

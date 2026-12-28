@@ -1,0 +1,33 @@
+# app: CONTROL
+# Printers: the list of printers that can be added, a second connection, and the ports.
+idle
+window "Control Panel"
+menu "Settings/Printers..."
+expect-window "Printers"
+idle
+window "Printers"
+# Add >>
+click 390 138
+idle
+key down 1
+idle
+key tab
+key space
+idle
+screenshot added.png window
+# Connect...
+click 390 55
+expect-window "Connect"
+idle
+screenshot ports.png
+key escape
+expect-no-window "Connect"
+idle
+window "Printers"
+key escape
+expect-no-window "Printers"
+idle
+quit
+expect-exit 5000
+# expect-file: {C}/WINDOWS/WIN.INI Mac Printer=MACPRN,LPT1:,PDF:
+# reject-output: information file is damaged

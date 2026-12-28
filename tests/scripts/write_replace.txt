@@ -1,0 +1,37 @@
+# app: WRITE
+# Find and Change stay open beside the document. Change All takes every place and keeps capital letters.
+idle 300 8000
+window @active
+type the cat and the dog and the bird
+key enter
+type The other theme
+key ctrl+home
+menu "Find/Replace..."
+idle
+windows
+type the
+key tab
+type a
+key enter
+wait 600
+key alt+a
+wait 800
+key esc
+idle
+window "Write - (Untitled)"
+key ctrl+home
+menu "Find/Find..."
+idle
+type theme
+key enter
+wait 600
+key esc
+idle
+window "Write - (Untitled)"
+key ctrl+home
+key ctrl+shift+end
+key ctrl+c
+idle
+clipboard
+kill
+# expect-output: a cat and a dog and a bird

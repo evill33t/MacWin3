@@ -1,0 +1,34 @@
+# app: WINTUTOR
+# timeout: 60
+# The Mouse lesson: after five pages by keyboard the pointer has to touch numbers in their order.
+wait 3000
+type m
+wait 1000
+key enter
+wait 1000
+type r
+wait 2000
+key enter
+wait 1500
+key enter
+wait 1500
+key enter
+wait 1500
+window "Windows Tutorial"
+screenshot numbers.png
+pixel 290 102
+move 302 102
+wait 400
+move 574 102
+wait 400
+move 574 312
+wait 400
+move 302 312
+wait 400
+move 438 207
+wait 2500
+screenshot window.png
+key escape
+wait 500
+type y
+expect-exit

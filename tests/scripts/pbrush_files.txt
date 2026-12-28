@@ -1,0 +1,228 @@
+# app: PBRUSH
+# timeout: 90
+# expect-file: {APP}/T256.BMP BM
+# expect-file: {APP}/T16.BMP BM
+# expect-file: {APP}/T1.BMP BM
+# reject-output: Not enough memory
+# A picture survives saving and loading in every format of the Save As dialog.
+# Coordinates: the picture begins at 79,3 in the window; tools are on its left, colours below it.
+idle 200 8000
+window Paintbrush
+menu "Options/Image Attributes..."
+expect-window "Image Attributes" 8000
+window "Image Attributes"
+click 160 90
+key alt+w
+type 200
+key alt+h
+type 160
+key enter
+expect-no-window "Image Attributes" 8000
+idle
+window Paintbrush
+click 264 481
+click 56 244
+click 46 414
+drag 84 8 139 63
+click 428 481
+click 428 481 right
+click 56 332
+click 46 431
+drag 109 23 199 93
+click 346 481
+click 56 200
+click 46 454
+drag 89 103 219 133
+click 674 505
+click 20 156
+click 229 63
+idle
+pixel 89 13 FF0000
+pixel 154 58 0000FF
+pixel 89 103 00FF00
+pixel 219 133 00FF00
+pixel 229 63 400080
+pixel 278 162 400080
+pixel 79 3 400080
+menu "File/Save As..."
+expect-window "Save As" 8000
+window "Save As"
+key alt+t
+key home
+key down 4
+key alt+n
+type T24.BMP
+key enter
+expect-no-window "Save As" 8000
+idle
+window Paintbrush
+menu "File/Save As..."
+expect-window "Save As" 8000
+window "Save As"
+key alt+t
+key home
+key down 3
+key alt+n
+type T256.BMP
+key enter
+expect-no-window "Save As" 8000
+idle
+window Paintbrush
+menu "File/Save As..."
+expect-window "Save As" 8000
+window "Save As"
+key alt+t
+key home
+key down 2
+key alt+n
+type T16.BMP
+key enter
+expect-no-window "Save As" 8000
+idle
+window Paintbrush
+menu "File/Save As..."
+expect-window "Save As" 8000
+window "Save As"
+key alt+t
+key home
+key alt+n
+type TP.PCX
+key enter
+expect-no-window "Save As" 8000
+idle
+window Paintbrush
+# Black and white loses the colours
+menu "File/Save As..."
+expect-window "Save As" 8000
+window "Save As"
+key alt+t
+key home
+key down 1
+key alt+n
+type T1.BMP
+key enter
+expect-no-window "Save As" 8000
+idle
+window Paintbrush
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type T1.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "T1.BMP" 4000
+pixel 154 58 000000
+pixel 89 103 FFFFFF
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type CARS.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "CARS.BMP" 4000
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type T24.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "T24.BMP" 4000
+pixel 89 13 FF0000
+pixel 154 58 0000FF
+pixel 89 103 00FF00
+pixel 219 133 00FF00
+pixel 229 63 400080
+pixel 278 162 400080
+pixel 79 3 400080
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type CARS.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "CARS.BMP" 4000
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type T256.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "T256.BMP" 4000
+pixel 89 13 FF0000
+pixel 154 58 0000FF
+pixel 89 103 00FF00
+pixel 219 133 00FF00
+pixel 229 63 400080
+pixel 278 162 400080
+pixel 79 3 400080
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type CARS.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "CARS.BMP" 4000
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type T16.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "T16.BMP" 4000
+pixel 89 13 FF0000
+pixel 154 58 0000FF
+pixel 89 103 00FF00
+pixel 219 133 00FF00
+pixel 229 63 400080
+pixel 278 162 400080
+pixel 79 3 400080
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type CARS.BMP
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "CARS.BMP" 4000
+menu "File/Open..."
+expect-window "Open" 8000
+window "Open"
+key alt+n
+type TP.PCX
+key enter
+expect-no-window "Open" 8000
+idle
+window Paintbrush
+expect-window "TP.PCX" 4000
+pixel 89 13 FF0000
+pixel 154 58 0000FF
+pixel 89 103 00FF00
+pixel 219 133 00FF00
+pixel 229 63 400080
+pixel 278 162 400080
+pixel 79 3 400080
+quit
+expect-exit 8000

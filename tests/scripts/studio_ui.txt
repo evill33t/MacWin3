@@ -1,0 +1,32 @@
+# app: T_STUDIO/STUDIO.EXE
+# env: MACWIN3_LOG=debug
+# expect-output: studio: splash gone
+# expect-output: studio: tip Dot
+# expect-output: studio: line 50,100 200,180
+# expect-output: studio: colour Crimson, measured 8, drawn yes
+# expect-output: studio: screen restored inverted
+# expect-output: studio: job done at 100
+# Splash screen, tool bar with tips of its own, owner-draw and bitmap menus, drawing on the screen, a long job that
+# polls with PeekMessage.
+wait 1500
+idle
+window Studio
+move 60 20
+wait 900
+move 300 200
+wait 400
+click 40 20
+drag 50 100 200 180
+idle
+# The owner-draw items of a popup are measured and drawn when it opens.
+menu "Colour/#1"
+menu "Pattern/#3"
+menu "Font/#1"
+menu "Tools/Mark"
+idle
+menu "Tools/Magnify the Screen"
+idle
+menu "Tools/Long Job"
+wait 500
+idle
+screenshot studio.png

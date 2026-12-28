@@ -1,0 +1,28 @@
+# app: WINMINE
+# expect-file: {C}/WINDOWS/WINMINE.INI Height=20
+# expect-file: {C}/WINDOWS/WINMINE.INI Width=8
+# expect-file: {C}/WINDOWS/WINMINE.INI Mines=30
+# A smaller board leaves nothing of the larger one at the edges, and the custom size is kept.
+idle 300 6000
+window Minesweeper
+menu Game/Expert
+idle
+menu Game/Beginner
+idle
+pixel 152 100 C0C0C0
+pixel 80 194 808080
+menu Game/Custom...
+idle
+window @active
+key alt+h
+type 20
+key alt+w
+type 8
+key alt+m
+type 30
+key enter
+idle
+window Minesweeper
+windows
+quit
+expect-exit

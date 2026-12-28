@@ -1,0 +1,20 @@
+# app: T_GAUGE/METER.EXE
+# env: MACWIN3_LOG=debug
+# expect-output: meter 1: started ok
+# expect-output: meter 2: key 72 of another program
+# A DLL with a global window class, data shared by two instances, and a hook that sees the keys of the other one.
+idle
+window "Meter 1"
+key alt+a
+expect-window "Meter 2"
+window "Meter 2"
+idle
+key alt+r
+idle
+key alt+h
+idle
+window "Meter 1"
+click 60 97
+type "Hallo"
+idle
+screenshot gauge.png

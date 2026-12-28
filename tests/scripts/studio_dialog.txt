@@ -1,0 +1,14 @@
+# app: T_STUDIO/STUDIO.EXE
+# env: MACWIN3_LOG=debug
+# expect-output: studio: 8 names, last Slate
+# Owner-draw list box and combo box, subclassed and superclassed controls in a dialog.
+wait 1500
+idle
+window Studio
+menu "Tools/Samples..."
+expect-window Samples
+window Samples
+idle
+screenshot dialog.png
+key escape
+expect-no-window Samples

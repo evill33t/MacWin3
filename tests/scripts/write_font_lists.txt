@@ -1,0 +1,13 @@
+# app: WRITE
+# Lists that are always open in a combo box end with a whole line: below the shortened list the dialog shows again.
+emulate-dialogs on
+idle 300 8000
+menu "Character/Fonts..."
+expect-window "Font"
+idle
+window "Font"
+screenshot {OUT}/fonts.png window
+pixel 14 142 FFFFFF
+pixel 203 142 FFFFFF
+pixel 322 142 FFFFFF
+kill

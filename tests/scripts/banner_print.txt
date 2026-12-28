@@ -1,0 +1,21 @@
+# app: T_BANNER/BANNER.EXE
+# env: MACWIN3_LOG=debug
+# timeout: 90
+# expect-output: ok bands cover the pages
+# expect-output: way 14 done, result 1, abort procedure called
+# expect-output: way 13 cancelled
+# Printing in bands, with escapes only, with StartDoc and from a metafile, and a cancelled job.
+idle
+menu "File/Printer Facts"
+menu "File/Printer Setup"
+idle
+menu "File/Print in Bands"
+expect-log "PRINT" 20000
+menu "File/Print with Escapes Only"
+expect-log "PRINT" 20000
+menu "File/Print the 3.1 Way"
+expect-log "PRINT" 20000
+menu "File/Print Metafile"
+expect-log "PRINT" 20000
+menu "File/Print and Cancel"
+idle

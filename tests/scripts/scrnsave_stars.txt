@@ -1,0 +1,9 @@
+# app: SCRNSAVE/SSSTARS.SCR /s
+# expect-output: size=1280x800
+# A screen saver covers the screen and goes away when the mouse moves.
+wait 1200
+windows
+move 300 300
+wait 200
+move 400 420
+expect-exit 6000
