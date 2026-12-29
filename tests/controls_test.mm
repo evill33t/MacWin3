@@ -87,15 +87,19 @@ static Picture picture(HWND16 h) {
     return p;
 }
 // How many pixels of the focus ring look different in `p`. The ring, in whatever accent colour the user has chosen, is
-// what distinguishes a clean field with the focus from one without.
+// what distinguishes a clean field with the focus from one without. The last faint shade of its smooth edge does not
+// count: that is less than a quarter of the contrast in the middle of the left side. The limit follows the colour,
+// because the same shade stands out more in blue than in red.
 static int ringDamage(const Picture& focused, const Picture& plain, const Picture& p) {
-    int bad = 0;
+    int bad = 0, contrast = 0;
     if (p.w != focused.w || p.h != focused.h || p.w != plain.w || p.h != plain.h) return -1;
-    auto differ = [](u32 a, u32 b) {        // the last faint shade of a smooth edge does not count
+    auto difference = [](u32 a, u32 b) {
         int d = 0;
         for (int s = 0; s < 24; s += 8) d = std::max(d, std::abs(int(a >> s & 0xFF) - int(b >> s & 0xFF)));
-        return d > 40;
+        return d;
     };
+    for (int x = 0; x < 2 * p.scale; x++) contrast = std::max(contrast, difference(focused.at(x, p.h / 2), plain.at(x, p.h / 2)));
+    auto differ = [&](u32 a, u32 b) { return difference(a, b) > contrast / 4; };
     for (size_t i = 0; i < p.px.size(); i++) bad += differ(focused.px[i], plain.px[i]) && differ(p.px[i], focused.px[i]);
     return bad;
 }
