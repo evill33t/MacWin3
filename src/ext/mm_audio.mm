@@ -73,10 +73,12 @@ bool deviceStart() {
     if (defaultDevice(false) == kAudioObjectUnknown) return false;
     // Waking the hardware takes a while; the program need not wait for it.
     dispatch_async(control(), ^{
-        if (g_unitRunning || (!g_unit && !openUnit())) return;
-        OSStatus e = AudioOutputUnitStart(g_unit);
-        if (e) WARN("mmsys", "cannot start the audio output (error %d)", int(e));
-        g_unitRunning = !e;
+        if (!g_unitRunning && (g_unit || openUnit())) {
+            OSStatus e = AudioOutputUnitStart(g_unit);
+            if (e) WARN("mmsys", "cannot start the audio output (error %d)", int(e));
+            g_unitRunning = !e;
+        }
+        deviceOpened();
     });
     return true;
 }

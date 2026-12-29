@@ -70,6 +70,7 @@ void setWaveVolume(float left, float right);
 constexpr u32 kMixRate = 48000;
 void render(float* left, float* right, u32 frames, Clock::time_point heardAt);   // called by the device
 bool deviceStart();                                // mm_audio.mm; false = no usable output
+void deviceOpened();                               // called when the attempt to open the output is over
 void deviceStop();
 // Adds a source mixed into the output while it returns true (the synthesizer). Runs with the mixer lock held.
 void setSynthSource(std::function<bool(float* left, float* right, u32 frames)> source);

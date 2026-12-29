@@ -22,6 +22,8 @@ float g_waveL = 1, g_waveR = 1;                    // volume of the wave device
 constexpr int kTaps = 16, kPhases = 256;
 constexpr auto kNullQuantum = milliseconds(10);
 constexpr auto kDeviceIdle = std::chrono::seconds(6);
+// macOS starts AudioComponentRegistrar on demand, which can take more than five seconds to answer.
+constexpr auto kOpenLimit = std::chrono::seconds(20);
 
 Clock::duration secs(double s) { return std::chrono::duration_cast<Clock::duration>(Seconds(s)); }
 
@@ -233,6 +235,8 @@ std::vector<std::shared_ptr<Stream>> g_streams;
 std::function<bool(float*, float*, u32)> g_synth;
 enum class Mode { Stopped, Device, Clock } g_mode = Mode::Stopped;
 Clock::time_point g_lastActive, g_lastRender;
+int g_opening = 0;                                 // attempts to open the output that are not over yet
+Clock::time_point g_openSince;
 Job g_idleJob = 0;
 
 // ---- MACWIN3_SOUNDFILE ----------------------------------------------------------------------------
@@ -293,7 +297,7 @@ void idleCheck() {
         const auto now = Clock::now();
         if (anyActiveLocked()) {
             // The device disappeared or refuses to run: continue on the clock, so that programs do not hang.
-            dead = now - g_lastRender > std::chrono::seconds(2);
+            dead = g_opening ? now - g_openSince > kOpenLimit : now - g_lastRender > std::chrono::seconds(2);
         } else {
             stop = now - g_lastActive > kDeviceIdle;
         }
@@ -333,22 +337,30 @@ void render(float* left, float* right, u32 frames, Clock::time_point heardAt) {
     }
 }
 
+void deviceOpened() {
+    MixerLock lk;
+    g_opening--;
+    g_lastRender = Clock::now();
+}
+
 void wakeMixer() {
     {
         MixerLock lk;
         g_lastActive = Clock::now();
         if (g_mode != Mode::Stopped) return;
         g_mode = silent() ? Mode::Clock : Mode::Device;
-        g_lastRender = g_lastActive;
+        g_lastRender = g_openSince = g_lastActive;
         if (g_mode == Mode::Clock) {
             auto t = g_lastActive;
             at(t, [t] { nullTick(t); });
             return;
         }
+        g_opening++;
         if (!g_idleJob) g_idleJob = at(g_lastActive + milliseconds(1000), idleCheck);
     }
     if (deviceStart()) return;
     MixerLock lk;
+    g_opening--;
     if (g_mode != Mode::Device) return;
     g_mode = Mode::Clock;
     auto t = Clock::now();
